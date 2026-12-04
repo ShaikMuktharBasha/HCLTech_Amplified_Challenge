@@ -4,10 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AetherPath // AI Personalized Learning Path Recommender</title>
-  <!-- SEO Meta Tags -->
+  <title>AetherPath — AI Personalized Learning Platform</title>
+  <!-- SEO & Open Graph Meta Tags -->
   <meta name="description"
-    content="AetherPath is an intelligent AI-powered personalized learning assistant that builds tailored roadmaps, tracks your progress, and adapts to your career goals.">
+    content="An intelligent learning platform that transforms your career goals into personalized roadmaps, curated learning resources, practical projects and measurable progress.">
+  <meta property="og:title" content="AetherPath — Build Skills. Follow Your Path. Achieve More.">
+  <meta property="og:description" content="Transform your career goals into personalized roadmaps, verified open-source resources, practical projects, and measurable progress.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hcltechamplifiedchallenge.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://hcltechamplifiedchallenge.vercel.app/">
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,175 +34,673 @@
   <div class="bg-glow bg-glow-2"></div>
   <div class="bg-glow bg-glow-3"></div>
 
-  <!-- LANDING PAGE VIEW -->
-  <div id="landing-view" class="landing-container animate-fade-in">
-    <div class="landing-grid">
-      <!-- Left Column: Copy & Branding -->
-      <div class="landing-left">
-        <div class="landing-brand">
-          <div class="brand-logo" style="background: transparent; box-shadow: none; overflow: hidden; width: 38px; height: 38px;">
-            <img src="/src/logo.jpg" alt="AetherPath Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
-          </div>
-          <span class="brand-name" style="font-size: 1.35rem;">AetherPath</span>
-        </div>
-        
-        <div class="landing-hero-content">
-          <div class="promo-badge">
-            <span class="badge-dot"></span>
-            <span class="badge-text">AI Personalized Learning Path Recommender</span>
-          </div>
-          <h1 class="landing-hero-title">Design Your Learning Path <br><span class="gradient-text">Powered by AI</span></h1>
-          <p class="landing-hero-desc">An intelligent copilot that maps your career goals, detects your capabilities, and generates a step-by-step visual roadmap packed with structured resources and project milestones.</p>
-        </div>
+  <!-- LANDING PAGE VIEW (12-SECTION MARKETING SITE) -->
+  <div id="landing-view" class="lp-root">
 
-        <div class="landing-features">
-          <div class="landing-feature-card">
-            <i data-lucide="bot"></i>
-            <div>
-              <h4>AI Coach Guidance</h4>
-              <p>Converse with Aetheria, our Groq-powered copilot, to outline, refine, and adapt your learning curriculum in real-time.</p>
-            </div>
+    <!-- 1. Navigation Bar -->
+    <header class="lp-nav">
+      <div class="ds-container lp-nav-inner">
+        <a href="#top" class="lp-brand">
+          <div class="lp-brand-logo">
+            <img src="/src/logo.jpg" alt="AetherPath Logo">
           </div>
-          <div class="landing-feature-card">
-            <i data-lucide="activity"></i>
-            <div>
-              <h4>Skill Gap Diagnostics</h4>
-              <p>Analyze your background dynamically to bypass introductory concepts and target missing advanced competencies.</p>
-            </div>
-          </div>
-          <div class="landing-feature-card">
-            <i data-lucide="milestone"></i>
-            <div>
-              <h4>Milestone Maps</h4>
-              <p>Track your sequential progress through prerequisite blocks, curated reference materials, and hands-on repository projects.</p>
-            </div>
-          </div>
-        </div>
+          <span>AetherPath</span>
+        </a>
 
-        <!-- Roadmap Flow Illustration -->
-        <div class="landing-preview">
-          <div class="flow-illustration">
-            <div class="flow-node completed">
-              <i data-lucide="check"></i>
-            </div>
-            <div class="flow-node active">
-              <i data-lucide="compass"></i>
-            </div>
-            <div class="flow-node">
-              <i data-lucide="code-2"></i>
-            </div>
-            <div class="flow-node">
-              <i data-lucide="terminal"></i>
-            </div>
-            <div class="flow-node">
-              <i data-lucide="trophy"></i>
-            </div>
-          </div>
+        <nav class="lp-nav-links" aria-label="Primary Navigation">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#personalization">Personalization</a>
+          <a href="#skill-gap">Skill Gap</a>
+          <a href="#roadmap-preview">Roadmaps</a>
+          <a href="#resources">Resources</a>
+          <a href="#aetheria">Aetheria AI</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="lp-nav-actions">
+          <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" id="lp-theme-toggle" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+            <i data-lucide="moon" style="width: 16px; height: 16px;"></i>
+          </button>
+          <button type="button" class="ds-btn ds-btn-ghost" id="landing-btn-login-nav">Sign In</button>
+          <button type="button" class="ds-btn ds-btn-primary" id="landing-btn-get-started">Build My Learning Path</button>
+          <button type="button" class="lp-mobile-menu-btn" id="lp-mobile-menu-btn" aria-label="Toggle Menu">
+            <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+          </button>
         </div>
       </div>
-      
-      <!-- Right Column: Embedded Auth Card -->
-      <div class="landing-right">
-        <div class="auth-card glass-panel">
-          <div class="auth-tabs">
-            <button class="auth-tab active" id="auth-tab-btn-login">Login</button>
-            <button class="auth-tab" id="auth-tab-btn-signup">Sign Up</button>
+
+      <!-- Mobile Nav Drawer -->
+      <div class="lp-mobile-drawer" id="lp-mobile-drawer">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#personalization">Personalization</a>
+        <a href="#skill-gap">Skill Gap</a>
+        <a href="#roadmap-preview">Roadmaps</a>
+        <a href="#resources">Resources</a>
+        <a href="#aetheria">Aetheria AI</a>
+        <a href="#faq">FAQ</a>
+        <button type="button" class="ds-btn ds-btn-secondary w-full" id="lp-mobile-signin">Sign In</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 2. Hero Section -->
+      <section class="lp-hero">
+        <div class="ds-container lp-hero-inner">
+          <div class="ds-badge ds-badge-accent">
+            <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
+            <span>AetherPath — AI Personalized Learning Platform</span>
           </div>
-          <div class="auth-body">
-            <form id="auth-form">
-              <div class="form-group">
-                <label for="auth-email">Email Address</label>
-                <input type="email" id="auth-email" required placeholder="name@domain.com">
+          <h1 class="lp-hero-title">Build Skills. Follow Your Path. Achieve More.</h1>
+          <p class="lp-hero-desc">
+            An intelligent learning platform that transforms your career goals into personalized roadmaps, curated learning resources, practical projects and measurable progress.
+          </p>
+          <div class="lp-hero-ctas">
+            <button type="button" class="ds-btn ds-btn-primary ds-btn-lg" id="landing-btn-hero-cta">
+              Build My Learning Path
+              <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+            </button>
+            <a href="#how-it-works" class="ds-btn ds-btn-secondary ds-btn-lg">
+              Explore How It Works
+            </a>
+          </div>
+
+          <!-- Genuine Product Workspace Preview -->
+          <div class="lp-preview-frame" aria-label="AetherPath Workspace Preview">
+            <div class="lp-preview-chrome">
+              <div class="lp-chrome-dots"><span></span><span></span><span></span></div>
+              <div class="lp-chrome-url">aetherpath.app / roadmap</div>
+              <span class="ds-badge ds-badge-success">Live Workspace</span>
+            </div>
+            <div class="lp-preview-body">
+              <div class="lp-preview-sidebar">
+                <div class="lp-preview-nav-item"><i data-lucide="layout-dashboard" style="width: 14px; height: 14px;"></i> Dashboard</div>
+                <div class="lp-preview-nav-item active"><i data-lucide="milestone" style="width: 14px; height: 14px;"></i> Roadmap</div>
+                <div class="lp-preview-nav-item"><i data-lucide="book-open" style="width: 14px; height: 14px;"></i> Workspace</div>
+                <div class="lp-preview-nav-item"><i data-lucide="library" style="width: 14px; height: 14px;"></i> Resources</div>
+                <div class="lp-preview-nav-item"><i data-lucide="bot" style="width: 14px; height: 14px;"></i> Aetheria AI</div>
               </div>
-              <div class="form-group">
-                <label for="auth-password">Password</label>
-                <input type="password" id="auth-password" required placeholder="••••••••">
+              <div class="lp-preview-main">
+                <div class="lp-preview-panel">
+                  <div class="lp-preview-panel-title">Stage 2 — Frontend Foundations</div>
+                  <div class="lp-preview-node">
+                    <div class="lp-preview-node-left"><i data-lucide="check-circle-2" style="width: 15px; height: 15px; color: var(--ds-success);"></i> Semantic HTML5 &amp; CSS3</div>
+                    <span class="ds-badge ds-badge-success">Completed</span>
+                  </div>
+                  <div class="lp-preview-node">
+                    <div class="lp-preview-node-left"><i data-lucide="play-circle" style="width: 15px; height: 15px; color: var(--ds-accent);"></i> Modern JavaScript (ES6+)</div>
+                    <span class="ds-badge ds-badge-accent">Unlocked</span>
+                  </div>
+                  <div class="lp-preview-node">
+                    <div class="lp-preview-node-left"><i data-lucide="lock" style="width: 15px; height: 15px; color: var(--ds-text-muted);"></i> Interactive Dashboard Project</div>
+                    <span class="ds-badge">Locked</span>
+                  </div>
+                </div>
+                <div class="lp-preview-panel">
+                  <div class="lp-preview-panel-title">Skill-Gap Snapshot</div>
+                  <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div>
+                      <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 4px;">
+                        <span>HTML5 &amp; CSS3</span>
+                        <span style="color: var(--ds-success);">Verified</span>
+                      </div>
+                      <div class="ds-progress"><div class="ds-progress-bar" style="width: 100%; background: var(--ds-success);"></div></div>
+                    </div>
+                    <div>
+                      <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 4px;">
+                        <span>JavaScript &amp; DOM</span>
+                        <span style="color: var(--ds-accent);">In Progress</span>
+                      </div>
+                      <div class="ds-progress"><div class="ds-progress-bar" style="width: 45%;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 4px;">
+                        <span>React &amp; State</span>
+                        <span style="color: var(--ds-warning);">Gap Targeted</span>
+                      </div>
+                      <div class="ds-progress"><div class="ds-progress-bar" style="width: 10%; background: var(--ds-warning);"></div></div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="form-group signup-only hidden" id="signup-confirm-group">
-                <label for="auth-confirm-password">Confirm Password</label>
-                <input type="password" id="auth-confirm-password" placeholder="••••••••">
-              </div>
-              <button type="submit" class="btn btn-primary w-full" id="auth-submit-btn" style="margin-top: 10px;">Login</button>
-              <div class="auth-divider"><span>or</span></div>
-              <button type="button" class="btn btn-secondary w-full btn-with-icon" id="auth-google-btn">
-                <svg class="google-icon" viewBox="0 0 24 24" width="16" height="16" style="vertical-align: middle; margin-right: 4px;">
-                  <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114-3.555 0-6.437-2.882-6.437-6.437s2.882-6.437 6.437-6.437c1.54 0 2.946.549 4.045 1.457l3.073-3.073C19.167 2.127 15.93 1 12.24 1 6.033 1 12.24s5.033 11.24 11.24 11.24c5.898 0 10.87-4.24 10.87-11.24 0-.768-.068-1.505-.195-2.227H12.24z"/>
-                </svg> Continue with Google
-              </button>
-              <div id="google-btn-container" class="hidden" style="display: flex; justify-content: center; width: 100%;"></div>
-            </form>
+            </div>
           </div>
         </div>
+      </section>
+
+      <!-- 3. Clear Product Explanation -->
+      <section class="lp-section lp-section-alt">
+        <div class="ds-container">
+          <div class="lp-section-header">
+            <div class="lp-eyebrow">Why AetherPath</div>
+            <h2 class="lp-h2">Replace scattered tutorials with a structured engineering curriculum.</h2>
+            <p class="lp-lead">Self-taught learners rarely fail from a lack of content—they stall because of unclear sequencing, unverified resources, and missing feedback. AetherPath turns your career target into an ordered, measurable learning system.</p>
+          </div>
+          <div class="lp-grid-3">
+            <div class="ds-card lp-feature-card">
+              <div class="lp-icon-box"><i data-lucide="target" style="width: 18px; height: 18px;"></i></div>
+              <h3>Goal-First Sequencing</h3>
+              <p>Every module, project, and assessment is ordered by prerequisite dependencies so you never hit concepts before you are ready.</p>
+            </div>
+            <div class="ds-card lp-feature-card">
+              <div class="lp-icon-box"><i data-lucide="shield-check" style="width: 18px; height: 18px;"></i></div>
+              <h3>Verified Open-Source Catalog</h3>
+              <p>Curated links to freeCodeCamp, MDN, Harvard CS50, The Odin Project, and official documentation—never invented URLs.</p>
+            </div>
+            <div class="ds-card lp-feature-card">
+              <div class="lp-icon-box"><i data-lucide="line-chart" style="width: 18px; height: 18px;"></i></div>
+              <h3>Evidence-Based Mastery</h3>
+              <p>Progress is tracked through completed lessons, diagnostic quizzes, and submitted repository projects rather than passive video views.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. How AetherPath Works -->
+      <section class="lp-section" id="how-it-works">
+        <div class="ds-container">
+          <div class="lp-section-header centered">
+            <div class="lp-eyebrow">How It Works</div>
+            <h2 class="lp-h2">From career goal to verified portfolio in four structured steps.</h2>
+          </div>
+          <div class="lp-grid-4">
+            <div class="ds-card lp-feature-card">
+              <div class="lp-step-num">01 / DIRECTION</div>
+              <h3>Define Career Goals</h3>
+              <p>Select your target role, weekly availability, preferred learning style, and target completion timeframe.</p>
+            </div>
+            <div class="ds-card lp-feature-card">
+              <div class="lp-step-num">02 / DIAGNOSTIC</div>
+              <h3>Assess Current Skills</h3>
+              <p>Declare existing knowledge and complete a targeted diagnostic quiz to separate self-assessed skills from verified proficiency.</p>
+            </div>
+            <div class="ds-card lp-feature-card">
+              <div class="lp-step-num">03 / CURRICULUM</div>
+              <h3>Follow Your Roadmap</h3>
+              <p>Unlock sequential stages containing verified courses, exercises, and stage-gate assessments tailored to your level.</p>
+            </div>
+            <div class="ds-card lp-feature-card">
+              <div class="lp-step-num">04 / MASTERY</div>
+              <h3>Build &amp; Measure</h3>
+              <p>Submit hands-on projects with GitHub and live deployment links while Aetheria helps you unblock concepts along the way.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. AI Learning Personalization -->
+      <section class="lp-section lp-section-alt" id="personalization">
+        <div class="ds-container lp-grid-2">
+          <div>
+            <div class="lp-eyebrow">Adaptive Intelligence</div>
+            <h2 class="lp-h2">A curriculum that adapts to your background and pace.</h2>
+            <p class="lp-lead" style="margin-bottom: var(--space-6);">Whether you have 4 hours a week or 20, prefer hands-on repository projects over long lectures, or already know Python syntax, AetherPath calibrates your starting stage and estimates realistic timelines.</p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="ds-card" style="padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+                <i data-lucide="sliders-horizontal" style="width: 18px; height: 18px; color: var(--ds-accent);"></i>
+                <span style="font-size: 0.875rem;"><strong>Pace &amp; Style Calibration:</strong> Switch between Standard and Accelerated tracks without losing completed work.</span>
+              </div>
+              <div class="ds-card" style="padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+                <i data-lucide="git-branch" style="width: 18px; height: 18px; color: var(--ds-accent);"></i>
+                <span style="font-size: 0.875rem;"><strong>Prerequisite Enforcement:</strong> Prevents skipping critical foundations unless verified via assessment.</span>
+              </div>
+            </div>
+          </div>
+          <div class="ds-card" style="padding: var(--space-6);">
+            <div class="lp-preview-panel-title">Learner Calibration Profile</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+              <div class="ds-card" style="padding: 14px; background: var(--ds-bg-subtle);">
+                <div style="font-size: 0.72rem; color: var(--ds-text-muted); text-transform: uppercase;">Target Role</div>
+                <div style="font-size: 0.92rem; font-weight: 600; margin-top: 4px;">Full Stack Developer</div>
+              </div>
+              <div class="ds-card" style="padding: 14px; background: var(--ds-bg-subtle);">
+                <div style="font-size: 0.72rem; color: var(--ds-text-muted); text-transform: uppercase;">Weekly Commitment</div>
+                <div style="font-size: 0.92rem; font-weight: 600; margin-top: 4px;">10–15 hrs / week</div>
+              </div>
+              <div class="ds-card" style="padding: 14px; background: var(--ds-bg-subtle);">
+                <div style="font-size: 0.72rem; color: var(--ds-text-muted); text-transform: uppercase;">Verified Baseline</div>
+                <div style="font-size: 0.92rem; font-weight: 600; margin-top: 4px;">HTML, CSS, Git</div>
+              </div>
+              <div class="ds-card" style="padding: 14px; background: var(--ds-bg-subtle);">
+                <div style="font-size: 0.72rem; color: var(--ds-text-muted); text-transform: uppercase;">Primary Style</div>
+                <div style="font-size: 0.92rem; font-weight: 600; margin-top: 4px;">Project-Focused</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Skill-Gap Detection Section -->
+      <section class="lp-section" id="skill-gap">
+        <div class="ds-container lp-grid-2">
+          <div class="ds-card" style="overflow: hidden;">
+            <table class="lp-matrix-table">
+              <thead>
+                <tr>
+                  <th>Skill</th>
+                  <th>Current</th>
+                  <th>Required</th>
+                  <th>Gap</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>JavaScript ES6+</strong></td>
+                  <td>Intermediate</td>
+                  <td>Advanced</td>
+                  <td>35%</td>
+                  <td><span class="ds-badge ds-badge-warning">High Priority</span></td>
+                </tr>
+                <tr>
+                  <td><strong>React &amp; Hooks</strong></td>
+                  <td>Beginner</td>
+                  <td>Intermediate</td>
+                  <td>60%</td>
+                  <td><span class="ds-badge ds-badge-accent">Targeted</span></td>
+                </tr>
+                <tr>
+                  <td><strong>PostgreSQL &amp; SQL</strong></td>
+                  <td>None</td>
+                  <td>Intermediate</td>
+                  <td>80%</td>
+                  <td><span class="ds-badge ds-badge-warning">Prerequisite</span></td>
+                </tr>
+                <tr>
+                  <td><strong>HTML5 &amp; CSS3</strong></td>
+                  <td>Proficient</td>
+                  <td>Intermediate</td>
+                  <td>0%</td>
+                  <td><span class="ds-badge ds-badge-success">Verified</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="lp-eyebrow">Skill-Gap Intelligence</div>
+            <h2 class="lp-h2">Know exactly what you know—and what to learn next.</h2>
+            <p class="lp-lead">AetherPath distinguishes self-assessed familiarity from assessment-verified proficiency. Your Skill Matrix calculates gap scores, prioritizes missing prerequisites, and maps each gap directly to verified study modules.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Learning Roadmap Preview -->
+      <section class="lp-section lp-section-alt" id="roadmap-preview">
+        <div class="ds-container">
+          <div class="lp-section-header">
+            <div class="lp-eyebrow">Sequential Curriculum</div>
+            <h2 class="lp-h2">Explore structured learning stages.</h2>
+            <p class="lp-lead">Preview how AetherPath sequences concepts, practical projects, and assessments across career tracks.</p>
+          </div>
+
+          <div class="lp-tabs" role="tablist" aria-label="Career Track Previews">
+            <button type="button" class="lp-tab-btn active" data-lp-track="fullstack">Full Stack Developer</button>
+            <button type="button" class="lp-tab-btn" data-lp-track="datascience">Data Science</button>
+            <button type="button" class="lp-tab-btn" data-lp-track="aiml">AI &amp; ML Engineering</button>
+          </div>
+
+          <div class="lp-roadmap-stages" id="lp-roadmap-preview-grid">
+            <div class="ds-card lp-stage-card">
+              <span class="ds-badge ds-badge-accent">Stage 1</span>
+              <h4>Programming &amp; Web Foundations</h4>
+              <ul class="lp-stage-list">
+                <li><i data-lucide="book-open" style="width: 13px; height: 13px;"></i> HTML5, CSS3 &amp; Flexbox</li>
+                <li><i data-lucide="code-2" style="width: 13px; height: 13px;"></i> JavaScript &amp; DOM</li>
+                <li><i data-lucide="folder-git-2" style="width: 13px; height: 13px;"></i> Project: Responsive App</li>
+              </ul>
+            </div>
+            <div class="ds-card lp-stage-card">
+              <span class="ds-badge">Stage 2</span>
+              <h4>Frontend Frameworks</h4>
+              <ul class="lp-stage-list">
+                <li><i data-lucide="book-open" style="width: 13px; height: 13px;"></i> React Components &amp; Hooks</li>
+                <li><i data-lucide="code-2" style="width: 13px; height: 13px;"></i> State &amp; Routing</li>
+                <li><i data-lucide="folder-git-2" style="width: 13px; height: 13px;"></i> Project: Interactive SPA</li>
+              </ul>
+            </div>
+            <div class="ds-card lp-stage-card">
+              <span class="ds-badge">Stage 3</span>
+              <h4>Backend &amp; Databases</h4>
+              <ul class="lp-stage-list">
+                <li><i data-lucide="book-open" style="width: 13px; height: 13px;"></i> Node.js &amp; REST APIs</li>
+                <li><i data-lucide="database" style="width: 13px; height: 13px;"></i> SQL &amp; PostgreSQL Design</li>
+                <li><i data-lucide="folder-git-2" style="width: 13px; height: 13px;"></i> Project: Auth API Service</li>
+              </ul>
+            </div>
+            <div class="ds-card lp-stage-card">
+              <span class="ds-badge">Stage 4</span>
+              <h4>Deployment &amp; Portfolio</h4>
+              <ul class="lp-stage-list">
+                <li><i data-lucide="shield" style="width: 13px; height: 13px;"></i> Testing, Security &amp; Docker</li>
+                <li><i data-lucide="cloud" style="width: 13px; height: 13px;"></i> CI/CD &amp; Cloud Hosting</li>
+                <li><i data-lucide="award" style="width: 13px; height: 13px;"></i> Capstone &amp; Interview Prep</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Open-Source Resource Discovery -->
+      <section class="lp-section" id="resources">
+        <div class="ds-container">
+          <div class="lp-section-header">
+            <div class="lp-eyebrow">Verified Resource Engine</div>
+            <h2 class="lp-h2">Built on trusted, open-source educational providers.</h2>
+            <p class="lp-lead">Every roadmap recommendation retrieves from our verified resource catalog—filtering by skill, difficulty, duration, and access type with official documentation links.</p>
+          </div>
+          <div class="lp-provider-grid">
+            <div class="ds-card lp-provider-card"><strong>freeCodeCamp</strong><span>Interactive Web &amp; JS Curricula</span></div>
+            <div class="ds-card lp-provider-card"><strong>The Odin Project</strong><span>Full Stack Open Curriculum</span></div>
+            <div class="ds-card lp-provider-card"><strong>MDN Web Docs</strong><span>Web Standards &amp; API Reference</span></div>
+            <div class="ds-card lp-provider-card"><strong>Harvard CS50</strong><span>Computer Science Foundations</span></div>
+            <div class="ds-card lp-provider-card"><strong>Kaggle Learn</strong><span>Data Science &amp; Python Micro-courses</span></div>
+            <div class="ds-card lp-provider-card"><strong>Google ML Crash Course</strong><span>Applied Machine Learning</span></div>
+            <div class="ds-card lp-provider-card"><strong>MIT OpenCourseWare</strong><span>Algorithms &amp; Systems Lectures</span></div>
+            <div class="ds-card lp-provider-card"><strong>OSSU &amp; Official Docs</strong><span>Python, React, Node.js, PostgreSQL</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Project-Based Learning -->
+      <section class="lp-section lp-section-alt">
+        <div class="ds-container lp-grid-2">
+          <div>
+            <div class="lp-eyebrow">Project-Based Learning</div>
+            <h2 class="lp-h2">Learn by building real software, not just watching videos.</h2>
+            <p class="lp-lead">Every major stage includes a hands-on project milestone. Document your architecture, link your GitHub repository and live deployment URL, and build verifiable proof of skill as you progress.</p>
+          </div>
+          <div class="ds-card" style="padding: var(--space-6); display: flex; flex-direction: column; gap: 14px;">
+            <div class="lp-preview-panel-title">Stage Milestone Submission</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong style="font-size: 0.95rem;">RESTful Auth &amp; Task API</strong>
+              <span class="ds-badge ds-badge-accent">Backend Stage</span>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--ds-text-secondary); line-height: 1.55;">Implement session-based authentication, input validation, and PostgreSQL persistence with automated endpoint tests.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="ds-badge"><i data-lucide="github" style="width: 12px; height: 12px;"></i> GitHub Repository</span>
+              <span class="ds-badge"><i data-lucide="globe" style="width: 12px; height: 12px;"></i> Live Deployment Link</span>
+              <span class="ds-badge"><i data-lucide="file-text" style="width: 12px; height: 12px;"></i> Completion Notes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Aetheria AI Introduction -->
+      <section class="lp-section" id="aetheria">
+        <div class="ds-container lp-grid-2">
+          <div class="ds-card lp-aetheria-box">
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--ds-border); padding-bottom: 12px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="lp-icon-box" style="margin: 0; width: 32px; height: 32px;"><i data-lucide="bot" style="width: 16px; height: 16px;"></i></div>
+                <div>
+                  <strong style="font-size: 0.9rem;">Aetheria</strong>
+                  <div style="font-size: 0.72rem; color: var(--ds-text-muted);">Personal AI Learning Architect</div>
+                </div>
+              </div>
+              <span class="ds-badge ds-badge-success">Context-Aware</span>
+            </div>
+            <div class="lp-chat-bubble user">I'm stuck on SQL joins in Stage 3. Can you give me a practical example and test me?</div>
+            <div class="lp-chat-bubble bot">An <strong>INNER JOIN</strong> combines rows from two tables where the join key matches. Since you are in <em>Stage 3: Database Engineering</em>, let's connect <code>users</code> and <code>enrollments</code>—then try a 2-question check.</div>
+            <div class="lp-chip-row">
+              <span class="ds-badge">Explain this topic</span>
+              <span class="ds-badge">Give me an example</span>
+              <span class="ds-badge">Test my knowledge</span>
+              <span class="ds-badge">Recommend another resource</span>
+            </div>
+          </div>
+          <div>
+            <div class="lp-eyebrow">Meet Aetheria</div>
+            <h2 class="lp-h2">Your context-aware AI mentor—not a generic chatbot.</h2>
+            <p class="lp-lead">Aetheria understands your profile, active roadmap stage, completed lessons, and assessment history. Ask for concept explanations, targeted practice exercises, quiz feedback, or alternative verified resources at any moment.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Frequently Asked Questions -->
+      <section class="lp-section lp-section-alt" id="faq">
+        <div class="ds-container">
+          <div class="lp-section-header centered">
+            <div class="lp-eyebrow">FAQ</div>
+            <h2 class="lp-h2">Frequently asked questions.</h2>
+          </div>
+          <div class="lp-faq-list" id="lp-faq-list">
+            <div class="lp-faq-item open">
+              <button type="button" class="lp-faq-q">
+                <span>Where do the learning resources come from?</span>
+                <i data-lucide="chevron-down" class="lp-faq-icon" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="lp-faq-a">AetherPath maintains a structured catalog of verified, official educational providers including freeCodeCamp, The Odin Project, MDN Web Docs, Harvard CS50, Kaggle Learn, Google ML Crash Course, MIT OpenCourseWare, OSSU, and official language/framework documentation.</div>
+            </div>
+            <div class="lp-faq-item">
+              <button type="button" class="lp-faq-q">
+                <span>Can I adapt my roadmap if my skills or schedule change?</span>
+                <i data-lucide="chevron-down" class="lp-faq-icon" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="lp-faq-a">Yes. You can update your weekly hours, learning style, or pace at any time in your Profile or Roadmap settings, and AetherPath adapts upcoming stages while preserving your completed lessons and projects.</div>
+            </div>
+            <div class="lp-faq-item">
+              <button type="button" class="lp-faq-q">
+                <span>How does prerequisite enforcement work?</span>
+                <i data-lucide="chevron-down" class="lp-faq-icon" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="lp-faq-a">Advanced stages remain locked until foundational prerequisites are completed or verified through a diagnostic assessment, preventing skill gaps later in the curriculum.</div>
+            </div>
+            <div class="lp-faq-item">
+              <button type="button" class="lp-faq-q">
+                <span>How does Aetheria use my learning context?</span>
+                <i data-lucide="chevron-down" class="lp-faq-icon" style="width: 18px; height: 18px;"></i>
+              </button>
+              <div class="lp-faq-a">Aetheria receives your current career track, active stage, completed modules, and skill-gap diagnostics so explanations, quizzes, and project hints stay directly aligned with where you are in your roadmap.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 12. Footer -->
+    <footer class="lp-footer">
+      <div class="ds-container">
+        <div class="lp-footer-grid">
+          <div>
+            <a href="#top" class="lp-brand" style="margin-bottom: 12px;">
+              <div class="lp-brand-logo"><img src="/src/logo.jpg" alt="AetherPath Logo"></div>
+              <span>AetherPath</span>
+            </a>
+            <p style="font-size: 0.875rem; color: var(--ds-text-secondary); max-width: 300px; line-height: 1.6;">
+              AI-powered personalized learning roadmaps, verified open-source resources, and measurable skill mastery.
+            </p>
+          </div>
+          <div>
+            <h4>Platform</h4>
+            <ul>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#skill-gap">Skill-Gap Analysis</a></li>
+              <li><a href="#roadmap-preview">Roadmaps</a></li>
+              <li><a href="#aetheria">Aetheria AI</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener noreferrer">freeCodeCamp</a></li>
+              <li><a href="https://www.theodinproject.com/" target="_blank" rel="noopener noreferrer">The Odin Project</a></li>
+              <li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+              <li><a href="https://cs50.harvard.edu/" target="_blank" rel="noopener noreferrer">Harvard CS50</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Get Started</h4>
+            <ul>
+              <li><a href="#top" id="lp-footer-signup">Build My Learning Path</a></li>
+              <li><a href="#top" id="lp-footer-login">Sign In</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="lp-footer-bottom">
+          <span>&copy; 2026 AetherPath. Built for focused, measurable learning.</span>
+          <span>Powered by Aetheria AI &amp; Open-Source Education</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AUTHENTICATION MODAL OVERLAY -->
+  <div id="auth-overlay" class="lp-auth-overlay">
+    <div class="auth-card glass-panel">
+      <button type="button" class="modal-close auth-close-btn" id="auth-close-btn" aria-label="Close">&times;</button>
+      <div class="auth-tabs" id="auth-tabs-bar">
+        <button class="auth-tab active" id="auth-tab-btn-login">Login</button>
+        <button class="auth-tab" id="auth-tab-btn-signup">Sign Up</button>
+      </div>
+      <div class="auth-body">
+        <div id="auth-error-msg" class="hidden" style="padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.82rem; background: var(--ds-danger-subtle); color: var(--ds-danger); border: 1px solid rgba(239,68,68,0.3);"></div>
+        <div id="auth-success-msg" class="hidden" style="padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.82rem; background: var(--ds-success-subtle); color: var(--ds-success); border: 1px solid rgba(16,185,129,0.3);"></div>
+
+        <form id="auth-form">
+          <div class="form-group signup-only hidden" id="signup-name-group">
+            <label for="auth-name">Full Name</label>
+            <input type="text" id="auth-name" placeholder="Alex Rivera">
+          </div>
+          <div class="form-group">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" required placeholder="name@domain.com">
+          </div>
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="auth-password">Password</label>
+              <button type="button" id="auth-forgot-link" style="background: none; border: none; color: var(--ds-accent); font-size: 0.75rem; cursor: pointer;">Forgot password?</button>
+            </div>
+            <input type="password" id="auth-password" required placeholder="••••••••" minlength="8">
+          </div>
+          <div class="form-group signup-only hidden" id="signup-confirm-group">
+            <label for="auth-confirm-password">Confirm Password</label>
+            <input type="password" id="auth-confirm-password" placeholder="••••••••" minlength="8">
+          </div>
+          <button type="submit" class="btn btn-primary w-full" id="auth-submit-btn" style="margin-top: 10px;">Login</button>
+          <div class="auth-divider"><span>or</span></div>
+          <button type="button" class="btn btn-secondary w-full btn-with-icon" id="auth-google-btn">
+            <svg class="google-icon" viewBox="0 0 24 24" width="16" height="16" style="vertical-align: middle; margin-right: 4px;">
+              <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114-3.555 0-6.437-2.882-6.437-6.437s2.882-6.437 6.437-6.437c1.54 0 2.946.549 4.045 1.457l3.073-3.073C19.167 2.127 15.93 1 12.24 1 6.033 1 1 6.033 1 12.24s5.033 11.24 11.24 11.24c5.898 0 10.87-4.24 10.87-11.24 0-.768-.068-1.505-.195-2.227H12.24z"/>
+            </svg> Continue with Google
+          </button>
+          <div id="google-btn-container" class="hidden" style="display: flex; justify-content: center; width: 100%;"></div>
+        </form>
+
+        <!-- Forgot Password Form -->
+        <form id="auth-forgot-form" class="hidden">
+          <h3 style="font-size: 1rem; margin-bottom: 6px;">Reset your password</h3>
+          <p style="font-size: 0.82rem; color: var(--ds-text-secondary); margin-bottom: 14px;">Enter your email address to generate a password reset token.</p>
+          <div class="form-group">
+            <label for="forgot-email">Email Address</label>
+            <input type="email" id="forgot-email" required placeholder="name@domain.com">
+          </div>
+          <button type="submit" class="btn btn-primary w-full" style="margin-top: 10px;">Request Reset Token</button>
+          <button type="button" id="auth-back-to-login" class="btn btn-secondary w-full" style="margin-top: 8px;">Back to Login</button>
+        </form>
+
+        <!-- Reset Password Form -->
+        <form id="auth-reset-form" class="hidden">
+          <h3 style="font-size: 1rem; margin-bottom: 6px;">Enter new password</h3>
+          <div class="form-group">
+            <label for="reset-token-input">Reset Token</label>
+            <input type="text" id="reset-token-input" required placeholder="Paste reset token">
+          </div>
+          <div class="form-group">
+            <label for="reset-new-password">New Password (min 8 chars)</label>
+            <input type="password" id="reset-new-password" required minlength="8" placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary w-full" style="margin-top: 10px;">Update Password</button>
+          <button type="button" id="auth-reset-back-login" class="btn btn-secondary w-full" style="margin-top: 8px;">Back to Login</button>
+        </form>
       </div>
     </div>
   </div>
 
-  <!-- PROFILE SETUP WIZARD (ONBOARDING) -->
+  <!-- 5-STEP INTELLIGENT ONBOARDING WIZARD -->
   <div id="onboarding-overlay" class="onboarding-container hidden">
-    <div class="onboarding-card glass-panel animate-fade-in">
+    <div class="onboarding-card glass-panel animate-fade-in" style="max-width: 680px;">
       <div class="onboarding-header">
-        <h2>Setup Your Learning Profile</h2>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2>Setup Your Learning Profile</h2>
+          <span class="ds-badge" id="onboarding-save-status">Progress saved</span>
+        </div>
         <div class="onboarding-steps">
           <div class="step-indicator active" data-step="1">1</div>
           <div class="step-line"></div>
           <div class="step-indicator" data-step="2">2</div>
           <div class="step-line"></div>
           <div class="step-indicator" data-step="3">3</div>
+          <div class="step-line"></div>
+          <div class="step-indicator" data-step="4">4</div>
+          <div class="step-line"></div>
+          <div class="step-indicator" data-step="5">5</div>
         </div>
       </div>
       <div class="onboarding-body">
         
-        <!-- Step 1: Goals -->
+        <!-- Step 1: Career Direction -->
         <div class="onboarding-step-pane active" data-step="1">
-          <h3>Step 1: Career Direction & Interests</h3>
-          <p class="pane-subtitle">Choose your primary field to let the AI analyze matching resources</p>
-          <div class="form-group" style="margin-top: 15px;">
-            <label for="onboarding-track">Primary Track Goal</label>
+          <h3>Step 1: Career Direction</h3>
+          <p class="pane-subtitle">Define your target career and domain so AetherPath can calibrate your curriculum.</p>
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="onboarding-track">Learning Domain / Primary Track</label>
             <select id="onboarding-track">
               <option value="frontend" selected>Frontend Web Development</option>
               <option value="backend">Backend Web Development</option>
-              <option value="datascience">Data Science & Analytics</option>
-              <option value="aiml">AI & Machine Learning Engineering</option>
+              <option value="datascience">Data Science &amp; Analytics</option>
+              <option value="aiml">AI &amp; Machine Learning Engineering</option>
             </select>
+          </div>
+          <div class="form-group">
+            <label for="onboarding-target-career">Target Career Role</label>
+            <input type="text" id="onboarding-target-career" value="Full Stack Software Engineer" placeholder="e.g. Full Stack Developer, ML Engineer">
           </div>
           <div class="form-group">
             <label for="onboarding-interests">Specific Interests (comma separated)</label>
-            <input type="text" id="onboarding-interests" value="JavaScript, React, App Building, Styling">
+            <input type="text" id="onboarding-interests" value="JavaScript, React, APIs, Databases">
           </div>
           <div class="form-group">
-            <label for="onboarding-timeframe">Target Timeframe</label>
-            <select id="onboarding-timeframe">
-              <option value="3 months">Accelerated (3 Months)</option>
-              <option value="6 months" selected>Standard (6 Months)</option>
-              <option value="12 months">Self-paced (12 Months)</option>
-            </select>
+            <label for="onboarding-outcome">Desired Career Outcome</label>
+            <input type="text" id="onboarding-outcome" placeholder="e.g. Land a junior developer role, build production SaaS apps">
           </div>
         </div>
 
-        <!-- Step 2: Experience & History -->
+        <!-- Step 2: Existing Knowledge -->
         <div class="onboarding-step-pane" data-step="2">
-          <h3>Step 2: Experience & Existing Background</h3>
-          <p class="pane-subtitle">Help the AI identify skills you already have to bypass introductory courses</p>
-          <div class="form-group" style="margin-top: 15px;">
-            <label for="onboarding-level">Current Experience Level</label>
+          <h3>Step 2: Existing Knowledge</h3>
+          <p class="pane-subtitle">Share your current background. Self-assessed skills will be verified in Step 5.</p>
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="onboarding-level">Self-Assessed Experience Level</label>
             <select id="onboarding-level">
               <option value="Beginner" selected>Beginner (Little or no coding background)</option>
-              <option value="Intermediate">Intermediate (Understand functions, loops, basic scripts)</option>
+              <option value="Intermediate">Intermediate (Understand functions, loops, basic projects)</option>
               <option value="Advanced">Advanced (Professional engineer / technical degree)</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="onboarding-history">Skills You Already Have (comma separated)</label>
-            <input type="text" id="onboarding-history" placeholder="e.g. HTML, CSS, JavaScript" value="">
+            <label for="onboarding-history">Existing Skills (comma separated)</label>
+            <input type="text" id="onboarding-history" placeholder="e.g. HTML, CSS, Git, SQL" value="">
+          </div>
+          <div class="form-group">
+            <label for="onboarding-languages">Programming Languages</label>
+            <input type="text" id="onboarding-languages" placeholder="e.g. JavaScript, Python, Java">
+          </div>
+          <div class="form-group">
+            <label for="onboarding-tools">Tools &amp; Technologies</label>
+            <input type="text" id="onboarding-tools" placeholder="e.g. VS Code, React, Docker, PostgreSQL">
+          </div>
+          <div class="form-group">
+            <label for="onboarding-projects">Previous Projects (optional)</label>
+            <textarea id="onboarding-projects" rows="2" placeholder="Briefly describe any projects you have built..."></textarea>
           </div>
         </div>
 
-        <!-- Step 3: Commitment & Style -->
+        <!-- Step 3: Learning Preferences -->
         <div class="onboarding-step-pane" data-step="3">
-          <h3>Step 3: Commitment & Learning Style</h3>
-          <p class="pane-subtitle">Customize how the sequences are structured and scheduled daily</p>
-          <div class="form-group" style="margin-top: 15px;">
-            <label for="onboarding-commitment">Weekly Time Available</label>
+          <h3>Step 3: Learning Preferences</h3>
+          <p class="pane-subtitle">Customize your weekly cadence, format, and pace.</p>
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="onboarding-commitment">Weekly Available Hours</label>
             <select id="onboarding-commitment">
               <option value="3-5">Light (3-5 hours/week)</option>
               <option value="5-10" selected>Steady (5-10 hours/week)</option>
@@ -207,10 +711,64 @@
           <div class="form-group">
             <label for="onboarding-style">Preferred Learning Style</label>
             <select id="onboarding-style">
-              <option value="practical" selected>Project-focused (Hands-on labs & repositories)</option>
-              <option value="balanced">Balanced (Mix of videos and exercises)</option>
-              <option value="theoretical">Concept-focused (In-depth documentation & syntax reads)</option>
+              <option value="practical" selected>Project-focused (Hands-on labs &amp; repositories)</option>
+              <option value="balanced">Balanced (Mix of readings and exercises)</option>
+              <option value="theoretical">Concept-focused (In-depth documentation &amp; theory)</option>
             </select>
+          </div>
+          <div class="form-group">
+            <label for="onboarding-pace">Learning Pace</label>
+            <select id="onboarding-pace">
+              <option value="standard" selected>Standard Pace</option>
+              <option value="accelerated">Accelerated (Fast Track)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="onboarding-course-vs-project">Course vs. Project Preference</label>
+            <select id="onboarding-course-vs-project">
+              <option value="projects_first">Projects First (Learn by building)</option>
+              <option value="balanced" selected>Balanced (50% Courses / 50% Projects)</option>
+              <option value="courses_first">Courses First (Structured theory before building)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="onboarding-pref-lang">Preferred Language</label>
+            <input type="text" id="onboarding-pref-lang" value="English">
+          </div>
+        </div>
+
+        <!-- Step 4: Goals -->
+        <div class="onboarding-step-pane" data-step="4">
+          <h3>Step 4: Learning Goals</h3>
+          <p class="pane-subtitle">Set concrete short-term and long-term milestones.</p>
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="onboarding-timeframe">Target Completion Period</label>
+            <select id="onboarding-timeframe">
+              <option value="3 months">Accelerated (3 Months)</option>
+              <option value="6 months" selected>Standard (6 Months)</option>
+              <option value="12 months">Self-paced (12 Months)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="onboarding-short-goals">Short-Term Goals (next 4 weeks)</label>
+            <input type="text" id="onboarding-short-goals" placeholder="e.g. Complete fundamentals and ship first portfolio project">
+          </div>
+          <div class="form-group">
+            <label for="onboarding-long-goals">Long-Term Goals (6–12 months)</label>
+            <input type="text" id="onboarding-long-goals" placeholder="e.g. Master full-stack architecture and pass technical interviews">
+          </div>
+          <div class="form-group">
+            <label for="onboarding-specialization">Desired Specialization</label>
+            <input type="text" id="onboarding-specialization" placeholder="e.g. React + Node.js, Applied NLP, Data Engineering">
+          </div>
+        </div>
+
+        <!-- Step 5: Diagnostic Skill Assessment -->
+        <div class="onboarding-step-pane" data-step="5">
+          <h3>Step 5: Diagnostic Skill Assessment</h3>
+          <p class="pane-subtitle">Answer 5 quick questions so we can verify your starting level and detect skill gaps.</p>
+          <div id="onboarding-assessment-container" style="display: flex; flex-direction: column; gap: 14px; max-height: 360px; overflow-y: auto; padding-right: 6px;">
+            <p style="font-size: 0.85rem; color: var(--ds-text-muted);">Loading diagnostic questions...</p>
           </div>
         </div>
 
@@ -223,28 +781,44 @@
   </div>
 
   <div class="app-layout hidden" id="workspace-view">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
     <!-- Sidebar Navigation -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="workspace-sidebar">
       <div class="brand">
-        <div class="brand-logo" style="background: transparent; box-shadow: none; overflow: hidden; width: 34px; height: 34px;">
+        <div class="brand-logo" style="background: transparent; box-shadow: none; overflow: hidden; width: 32px; height: 32px;">
           <img src="/src/logo.jpg" alt="AetherPath Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
         </div>
         <span class="brand-name">AetherPath</span>
       </div>
 
-      <nav class="nav-menu">
+      <nav class="nav-menu" aria-label="Workspace Navigation">
+        <div class="nav-section-label">Learning</div>
         <button class="nav-item active" data-tab="dashboard" id="btn-tab-dashboard">
           <i data-lucide="layout-dashboard"></i>
           <span>Dashboard</span>
-        </button>
-        <button class="nav-item" data-tab="chat" id="btn-tab-chat">
-          <i data-lucide="message-square-code"></i>
-          <span>AI Coach</span>
         </button>
         <button class="nav-item" data-tab="roadmap" id="btn-tab-roadmap">
           <i data-lucide="milestone"></i>
           <span>Roadmap</span>
         </button>
+        <button class="nav-item" data-tab="workspace" id="btn-tab-workspace">
+          <i data-lucide="book-open"></i>
+          <span>Workspace</span>
+        </button>
+        <button class="nav-item" data-tab="resources" id="btn-tab-resources">
+          <i data-lucide="library"></i>
+          <span>Resources</span>
+        </button>
+        <button class="nav-item" data-tab="chat" id="btn-tab-chat">
+          <i data-lucide="bot"></i>
+          <span>Aetheria AI</span>
+        </button>
+        <button class="nav-item" data-tab="analytics" id="btn-tab-analytics">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Analytics</span>
+        </button>
+
+        <div class="nav-section-label">Account</div>
         <button class="nav-item" data-tab="profile" id="btn-tab-profile">
           <i data-lucide="user-cog"></i>
           <span>Profile</span>
@@ -253,6 +827,10 @@
           <i data-lucide="settings"></i>
           <span>Settings</span>
         </button>
+        <button class="nav-item hidden" data-tab="admin" id="btn-tab-admin">
+          <i data-lucide="shield"></i>
+          <span>Admin</span>
+        </button>
         <button class="nav-item logout-btn" id="btn-logout">
           <i data-lucide="log-out"></i>
           <span>Logout</span>
@@ -260,7 +838,7 @@
       </nav>
 
       <div class="user-badge-container">
-        <div class="user-avatar">AP</div>
+        <div class="user-avatar" id="sidebar-avatar">AP</div>
         <div class="user-info">
           <div class="user-name" id="badge-user-name">Pathfinder</div>
           <div class="user-level" id="badge-user-level">Beginner</div>
@@ -272,18 +850,35 @@
     <main class="content-area">
       <!-- Top header bar -->
       <header class="app-header">
-        <div class="header-left">
-          <h1 class="page-title" id="page-title">Dashboard</h1>
-          <p class="page-subtitle" id="page-subtitle">Track your learning journey and next actions</p>
+        <div class="header-left-group">
+          <button type="button" class="workspace-mobile-menu-btn" id="workspace-mobile-menu-btn" aria-label="Open Navigation">
+            <i data-lucide="menu" style="width: 18px; height: 18px;"></i>
+          </button>
+          <div class="header-left">
+            <h1 class="page-title" id="page-title">Dashboard</h1>
+            <p class="page-subtitle" id="page-subtitle">Track your learning journey and next actions</p>
+          </div>
         </div>
         <div class="header-right">
           <div class="active-path-tag glass-panel">
             <span class="label">Current Path:</span>
             <span class="value" id="header-active-path">Not Started</span>
           </div>
-          <button class="btn btn-secondary btn-icon" id="header-theme-toggle" title="Toggle Theme">
+          <button type="button" class="btn btn-secondary btn-icon" id="header-notifications-btn" title="Notifications" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+          </button>
+          <button type="button" class="btn btn-secondary btn-icon" id="header-theme-toggle" title="Toggle Theme" aria-label="Toggle Theme">
             <i data-lucide="moon"></i>
           </button>
+          <div class="notifications-popover hidden" id="notifications-popover">
+            <div class="notifications-popover-header">
+              <span>Notifications</span>
+              <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" id="notifications-clear-btn">Clear</button>
+            </div>
+            <div class="notifications-list" id="notifications-list">
+              <div class="notification-item">Welcome to AetherPath! Complete your next unlocked milestone to build momentum.</div>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -475,23 +1070,22 @@
                 </div>
               </div>
 
-              <!-- Floating Quick Replies -->
+              <!-- Floating Quick Replies (Contextual Actions) -->
               <div class="quick-replies-container" id="chat-quick-replies">
-                <button class="quick-reply-btn" data-query="Recommend a Full Stack Web Developer path from scratch.">
-                  <i data-lucide="code"></i> Full Stack Web Dev
+                <button class="quick-reply-btn" data-query="Explain this topic from my current roadmap stage clearly.">
+                  <i data-lucide="book-open"></i> Explain this topic
                 </button>
-                <button class="quick-reply-btn"
-                  data-query="Generate a path to learn AI & Machine Learning. I have basic Python knowledge.">
-                  <i data-lucide="brain-circuit"></i> AI & ML Engineering
+                <button class="quick-reply-btn" data-query="Give me a practical code example for my current lesson.">
+                  <i data-lucide="code"></i> Give me an example
                 </button>
-                <button class="quick-reply-btn" data-query="I want to learn Data Science. I am an absolute beginner.">
-                  <i data-lucide="bar-chart-2"></i> Data Science
+                <button class="quick-reply-btn" data-query="Test my knowledge with a 3-question quiz on my current stage.">
+                  <i data-lucide="help-circle"></i> Test my knowledge
                 </button>
-                <button class="quick-reply-btn" data-query="Explain the difference between SQL and NoSQL databases with examples.">
-                  <i data-lucide="database"></i> SQL vs NoSQL
+                <button class="quick-reply-btn" data-query="Recommend another verified open-source resource for this skill.">
+                  <i data-lucide="library"></i> Recommend another resource
                 </button>
-                <button class="quick-reply-btn" data-query="What skills do I need to land my first software engineering job?">
-                  <i data-lucide="compass"></i> Career Advice
+                <button class="quick-reply-btn" data-query="Help me with this project: break down the architecture and first steps.">
+                  <i data-lucide="folder-git-2"></i> Help me with this project
                 </button>
               </div>
 
@@ -577,11 +1171,64 @@
           </div>
         </section>
 
+        <!-- LEARNING WORKSPACE VIEW (Phase 7) -->
+        <section class="view-panel" id="workspace-panel">
+          <div class="ds-card shell-empty-state">
+            <div class="shell-empty-icon"><i data-lucide="book-open"></i></div>
+            <h2>Learning Workspace</h2>
+            <p class="lp-lead" style="font-size: 0.9rem;">Select any unlocked module from your Roadmap to study lesson objectives, take personal notes, complete quizzes, and submit stage projects.</p>
+            <button type="button" class="ds-btn ds-btn-primary" id="workspace-go-roadmap-btn">Open Roadmap</button>
+          </div>
+        </section>
+
+        <!-- RESOURCE CATALOG VIEW (Phase 4) -->
+        <section class="view-panel" id="resources-panel">
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="ds-card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <h2 style="font-size: 1.1rem; font-weight: 600;">Verified Open-Source Resource Catalog</h2>
+                  <p style="font-size: 0.82rem; color: var(--ds-text-muted);">Official courses, interactive curricula, and documentation across trusted providers.</p>
+                </div>
+                <span class="ds-badge ds-badge-accent" id="res-results-count">Loading...</span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;">
+                <input type="text" class="ds-input" id="res-filter-search" placeholder="Search title, skill, topic...">
+                <select class="ds-input" id="res-filter-category"><option value="">All Categories</option></select>
+                <select class="ds-input" id="res-filter-difficulty"><option value="">All Difficulties</option></select>
+                <select class="ds-input" id="res-filter-provider"><option value="">All Providers</option></select>
+                <select class="ds-input" id="res-filter-type"><option value="">All Types</option></select>
+                <select class="ds-input" id="res-filter-cost"><option value="">Free &amp; Paid</option></select>
+                <button type="button" class="ds-btn ds-btn-secondary" id="res-filter-clear">Reset Filters</button>
+              </div>
+            </div>
+            <div id="res-catalog-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;"></div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS VIEW (Phase 9) -->
+        <section class="view-panel" id="analytics-panel">
+          <div class="ds-card shell-empty-state">
+            <div class="shell-empty-icon"><i data-lucide="bar-chart-3"></i></div>
+            <h2>Learning Analytics &amp; Streaks</h2>
+            <p class="lp-lead" style="font-size: 0.9rem;">Track daily study goals, weekly targets, learning streaks, and verified skill progression.</p>
+          </div>
+        </section>
+
+        <!-- ADMIN VIEW (Phase 10) -->
+        <section class="view-panel" id="admin-panel">
+          <div class="ds-card shell-empty-state">
+            <div class="shell-empty-icon"><i data-lucide="shield"></i></div>
+            <h2>Administrator Console</h2>
+            <p class="lp-lead" style="font-size: 0.9rem;">Manage verified learning resources, review reported links, and monitor platform health.</p>
+          </div>
+        </section>
+
         <!-- PROFILE VIEW -->
         <section class="view-panel" id="profile-panel">
           <div class="profile-layout glass-panel">
             <div class="profile-header">
-              <div class="avatar-large">AP</div>
+              <div class="avatar-large" id="profile-avatar-large">AP</div>
               <div class="profile-title-area">
                 <h2>Learner Profile</h2>
                 <p>Modify your preferences to influence how recommendations are sequenced</p>
@@ -679,7 +1326,7 @@
               </div>
 
               <div class="settings-section" id="groq-key-section">
-                <h3>Groq Cloud API Credentials</h3>
+                <h3>Server-Side Groq AI Configuration</h3>
                 <div class="form-group" style="margin-bottom: 12px;">
                   <label for="settings-groq-model">Groq Model</label>
                   <select id="settings-groq-model">
@@ -688,20 +1335,9 @@
                     <option value="mixtral-8x7b-32768">Mixtral 8x7B (MoE 32k Context)</option>
                   </select>
                 </div>
-                <div class="form-group">
-                  <label for="settings-groq-key">Groq API Key</label>
-                  <div class="api-key-input-row">
-                    <input type="password" id="settings-groq-key" placeholder="Enter your Groq API key (gsk_...)">
-                    <button class="btn btn-secondary btn-icon" id="settings-toggle-key-visibility" type="button"
-                      title="Show/Hide Key">
-                      <i data-lucide="eye"></i>
-                    </button>
-                  </div>
-                  <p class="help-text">Your API Key is saved locally in your browser storage and is sent only to official Groq API endpoints. <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style="color: var(--secondary); text-decoration: underline;">Get a free API key at console.groq.com &rarr;</a></p>
-                </div>
-
+                <p class="help-text" style="margin-bottom: 12px;">For security, Groq API credentials are stored exclusively on the server (<code>GROQ_API_KEY</code> environment variable) and are never stored in browser storage.</p>
                 <button class="btn btn-secondary btn-with-icon" id="settings-btn-test-key">
-                  <i data-lucide="key-round"></i> Test API Connection
+                  <i data-lucide="shield-check"></i> Check Server Groq Status
                 </button>
                 <div class="key-test-status" id="key-test-status-msg"></div>
               </div>
@@ -779,6 +1415,7 @@
         </div>
       </div>
       <div class="modal-footer">
+        <button class="btn btn-secondary" id="modal-btn-open-workspace"><i data-lucide="book-open"></i> Open in Workspace</button>
         <button class="btn btn-secondary" id="modal-btn-skip">Skip Resource</button>
         <button class="btn btn-primary" id="modal-btn-toggle-status">Mark as Completed</button>
       </div>

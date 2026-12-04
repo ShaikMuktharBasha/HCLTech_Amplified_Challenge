@@ -3,6 +3,8 @@
    ========================================== */
 
 import { store } from '../state.js';
+import { apiRequest } from '../services/api.js';
+import { showToast } from '../utils/toast.js';
 
 export class ProfileComponent {
   constructor() {
@@ -24,7 +26,7 @@ export class ProfileComponent {
     });
   }
 
-  handleProfileSave() {
+  async handleProfileSave() {
     const name = this.nameInput.value.trim() || 'Pathfinder Learner';
     const level = this.levelSelect.value;
     const commitment = this.commitmentSelect.value;
@@ -47,6 +49,16 @@ export class ProfileComponent {
       interests,
       history
     });
+
+    try {
+      await apiRequest('/api/profile', {
+        method: 'PUT',
+        body: { name, level, commitment, style, interests, history }
+      });
+      showToast('Profile saved to your account.', 'success');
+    } catch (err) {
+      showToast(err.message || 'Saved locally (server sync failed).', 'warning');
+    }
 
     // Notify user of success
     const button = document.getElementById('profile-save-btn');

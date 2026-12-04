@@ -30,7 +30,6 @@ const defaultState = {
   settings: {
     engine: 'groq',
     groqModel: 'llama-3.3-70b-versatile',
-    groqKey: (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GROQ_API_KEY) || '',
     googleClientId: '289632449735-segq0ho4fah42nrqgp57lbgddin5v1qg.apps.googleusercontent.com'
   },
   theme: 'dark'
@@ -51,10 +50,9 @@ class StateStore {
         if (parsed.settings && !parsed.settings.googleClientId && defaultState.settings.googleClientId) {
           parsed.settings.googleClientId = defaultState.settings.googleClientId;
         }
-        // Auto-populate groqKey from environment if available and not set in storage
-        if (defaultState.settings.groqKey && (!parsed.settings || !parsed.settings.groqKey)) {
-          parsed.settings = parsed.settings || {};
-          parsed.settings.groqKey = defaultState.settings.groqKey;
+        // Never keep Groq API keys in client localStorage
+        if (parsed.settings && 'groqKey' in parsed.settings) {
+          delete parsed.settings.groqKey;
         }
         // Ensure default groqModel
         if (parsed.settings && !parsed.settings.groqModel) {
@@ -101,12 +99,44 @@ class StateStore {
   }
 
   // Auth Actions
-  login(email, name = 'Pathfinder', avatarUrl = null) {
+  login(email, name = 'Pathfinder', avatarUrl = null, role = 'learner') {
     this.state.isLoggedIn = true;
-    this.state.userSession = { email, name, avatarUrl };
+    this.state.userSession = { email, name, avatarUrl, role };
     this.state.profile.name = name;
     if (avatarUrl) {
       this.state.profile.avatarUrl = avatarUrl;
+    }
+    this.notify();
+  }
+
+  hydrateFromServer(payload) {
+    if (!payload || !payload.user) return;
+    this.state.isLoggedIn = true;
+    this.state.userSession = {
+      id: payload.user.id,
+      email: payload.user.email,
+      name: payload.user.name,
+      avatarUrl: payload.user.avatarUrl,
+      role: payload.user.role || 'learner'
+    };
+    this.state.profile.name = payload.user.name;
+    if (payload.user.avatarUrl) {
+      this.state.profile.avatarUrl = payload.user.avatarUrl;
+    }
+    if (payload.profile) {
+      this.state.hasCompletedOnboarding = Boolean(payload.profile.onboardingCompleted);
+      this.state.profile = {
+        ...this.state.profile,
+        level: payload.profile.experienceLevel || this.state.profile.level,
+        commitment: payload.profile.weeklyHours || this.state.profile.commitment,
+        style: payload.profile.learningStyle || this.state.profile.style,
+        interests: payload.profile.interests?.length ? payload.profile.interests : this.state.profile.interests,
+        history: (payload.profile.existingSkills || []).join(', '),
+        targetCareer: payload.profile.targetCareer || '',
+        learningDomain: payload.profile.learningDomain || '',
+        onboardingStep: payload.profile.onboardingStep || 1,
+        onboardingDraft: payload.profile.onboardingDraft || {}
+      };
     }
     this.notify();
   }

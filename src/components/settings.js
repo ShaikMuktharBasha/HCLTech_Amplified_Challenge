@@ -3,7 +3,8 @@
    ========================================== */
 
 import { store } from '../state.js';
-import { aiEngine, AIEngine } from '../ai.js';
+import { aiEngine } from '../ai.js';
+import { apiRequest } from '../services/api.js';
 
 export class SettingsComponent {
   constructor() {
@@ -102,33 +103,22 @@ export class SettingsComponent {
   }
 
   async testGroqConnection() {
-    const key = this.keyInput ? this.keyInput.value.trim() : '';
-    if (!key) {
-      this.testStatusMsg.className = 'key-test-status error';
-      this.testStatusMsg.textContent = 'Please enter a Groq API Key first (starts with gsk_).';
-      return;
-    }
-
-    const model = this.modelSelect ? this.modelSelect.value : 'llama-3.3-70b-versatile';
-
     this.testStatusMsg.className = 'key-test-status';
     this.testStatusMsg.style.color = 'var(--text-muted)';
-    this.testStatusMsg.textContent = `Testing connection to Groq Cloud (${model})...`;
-    
+    this.testStatusMsg.textContent = 'Checking server-side Groq configuration...';
     this.testKeyBtn.disabled = true;
 
     try {
-      const isValid = await AIEngine.validateKey(key, model);
-      
+      const status = await apiRequest('/api/ai/status');
       this.testKeyBtn.disabled = false;
-      if (isValid) {
+      if (status.configured) {
         this.testStatusMsg.className = 'key-test-status success';
         this.testStatusMsg.style.color = 'var(--secondary)';
-        this.testStatusMsg.textContent = `Success! Groq API connection established with ${model}.`;
+        this.testStatusMsg.textContent = `Server-side Groq API is configured and ready (${this.modelSelect?.value || status.defaultModel}).`;
       } else {
         this.testStatusMsg.className = 'key-test-status error';
-        this.testStatusMsg.style.color = 'var(--danger)';
-        this.testStatusMsg.textContent = 'Failed: The API key is invalid or returned an error from Groq.';
+        this.testStatusMsg.style.color = 'var(--warning)';
+        this.testStatusMsg.textContent = 'GROQ_API_KEY is not set in the server environment (.env / Vercel).';
       }
     } catch (e) {
       this.testKeyBtn.disabled = false;

@@ -3,6 +3,15 @@
    ========================================== */
 
 import { store } from '../state.js';
+import { apiRequest } from '../services/api.js';
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 export class DashboardComponent {
   constructor() {
@@ -111,6 +120,64 @@ export class DashboardComponent {
   }
 
   renderSkillGap(state) {
+    if (!this.skillsGapContainer) return;
+
+    if (state.isLoggedIn) {
+      apiRequest('/api/skills/matrix')
+        .then(data => {
+          const rows = data.matrix || [];
+          if (rows.length === 0) return;
+
+          this.skillsGapContainer.innerHTML = `
+            <div style="overflow-x: auto;">
+              <table class="lp-matrix-table">
+                <thead>
+                  <tr>
+                    <th>Skill</th>
+                    <th>Current</th>
+                    <th>Required</th>
+                    <th>Gap</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Verified Resource</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(r => {
+                    const statusClass = r.assessmentStatus === 'Assessment-Verified'
+                      ? 'ds-badge-success'
+                      : r.assessmentStatus.includes('Gap')
+                      ? 'ds-badge-warning'
+                      : 'ds-badge-accent';
+                    const resLink = r.recommendedResources?.[0];
+                    const safeUrl = resLink && /^https?:\/\//i.test(resLink.url) ? resLink.url : null;
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(r.skill)}</strong></td>
+                        <td>${escapeHtml(r.currentProficiency)}</td>
+                        <td>${escapeHtml(r.requiredProficiency)}</td>
+                        <td>${r.gapScore}%</td>
+                        <td><span class="ds-badge">${escapeHtml(r.priority)}</span></td>
+                        <td><span class="ds-badge ${statusClass}">${escapeHtml(r.assessmentStatus)}</span></td>
+                        <td>${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--ds-accent);text-decoration:underline;">${escapeHtml(resLink.provider)}</a>` : '—'}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        })
+        .catch(() => {
+          this.renderLocalSkillGap(state);
+        });
+      return;
+    }
+
+    this.renderLocalSkillGap(state);
+  }
+
+  renderLocalSkillGap(state) {
     if (!state.skillGap || !this.skillsGapContainer) return;
 
     const { target, acquired, missing } = state.skillGap;
@@ -120,14 +187,14 @@ export class DashboardComponent {
         <div class="skill-gap-section animate-fade-in" style="animation-delay: 0.1s;">
           <span class="skill-gap-title">Target capabilities</span>
           <div class="skill-gap-tags">
-            ${target.map(s => `<span class="skill-gap-tag target">${s}</span>`).join('')}
+            ${target.map(s => `<span class="skill-gap-tag target">${escapeHtml(s)}</span>`).join('')}
           </div>
         </div>
         <div class="skill-gap-section animate-fade-in" style="animation-delay: 0.2s;">
           <span class="skill-gap-title">Your acquired skills</span>
           <div class="skill-gap-tags">
             ${acquired.length > 0
-              ? acquired.map(s => `<span class="skill-gap-tag acquired"><i data-lucide="check"></i> ${s}</span>`).join('')
+              ? acquired.map(s => `<span class="skill-gap-tag acquired"><i data-lucide="check"></i> ${escapeHtml(s)}</span>`).join('')
               : '<span style="font-size: 0.8rem; color: var(--text-muted); font-style: italic; padding-left: 4px;">No matching skills acquired yet.</span>'}
           </div>
         </div>
@@ -135,7 +202,7 @@ export class DashboardComponent {
           <span class="skill-gap-title">Outstanding Skill Gaps (Targeted in Roadmap)</span>
           <div class="skill-gap-tags">
             ${missing.length > 0
-              ? missing.map(s => `<span class="skill-gap-tag missing"><i data-lucide="compass"></i> ${s}</span>`).join('')
+              ? missing.map(s => `<span class="skill-gap-tag missing"><i data-lucide="compass"></i> ${escapeHtml(s)}</span>`).join('')
               : '<span class="skill-gap-tag acquired"><i data-lucide="award"></i> No remaining gaps! You are fully qualified.</span>'}
           </div>
         </div>

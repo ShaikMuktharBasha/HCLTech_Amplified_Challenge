@@ -3,7 +3,7 @@
    ========================================== */
 
 import { store } from '../state.js';
-import { aiEngine, AIEngine } from '../ai.js';
+import { apiRequest } from '../services/api.js';
 
 export class ChatComponent {
   constructor() {
@@ -45,8 +45,11 @@ export class ChatComponent {
     });
 
     // Clear history
-    this.clearBtn.addEventListener('click', () => {
+    this.clearBtn.addEventListener('click', async () => {
       if (confirm('Are you sure you want to clear your conversation history?')) {
+        try {
+          await apiRequest('/api/ai/history', { method: 'DELETE' });
+        } catch {}
         store.clearChatHistory();
       }
     });
@@ -205,39 +208,18 @@ export class ChatComponent {
     this.renderTypingIndicator();
 
     try {
-      // Get bot response from AI engine with full context
       const state = store.loadFromStorage();
-      const response = await aiEngine.processMessage(
-        text, 
-        state.profile, 
-        state.chatHistory, 
-        state.roadmap
-      );
-      
-      // Remove typing indicator
+      const response = await apiRequest('/api/ai/chat', {
+        method: 'POST',
+        body: {
+          message: text,
+          model: state.settings.groqModel || 'llama-3.3-70b-versatile'
+        }
+      });
+
       this.removeTypingIndicator();
       this.isTyping = false;
-
-      // Handle path generation or state adaptions
-      if (response.type === 'PATH_GENERATION' && response.roadmap) {
-        store.setRoadmap(response.trackId, response.roadmap);
-        store.addChatMessage('bot', response.explanation);
-        // Switch to roadmap tab after a moment so they can view the visual canvas
-        setTimeout(() => {
-          store.setTab('roadmap');
-        }, 1800);
-      } else if (response.type === 'ADAPT_PROFILE' && response.profileUpdate) {
-        store.updateProfile(response.profileUpdate);
-        store.addChatMessage('bot', response.explanation);
-      } else if (response.type === 'ADAPT_CONFIG' && response.configUpdate) {
-        const pace = response.configUpdate.pace || 'standard';
-        store.reconfigureRoadmap(pace, 'balanced', 'all');
-        store.addChatMessage('bot', response.explanation);
-      } else {
-        // Standard conversational answer
-        store.addChatMessage('bot', response.explanation);
-      }
-
+      store.addChatMessage('bot', response.explanation);
     } catch (e) {
       console.error('Chat error:', e);
       this.removeTypingIndicator();
@@ -270,49 +252,22 @@ export class ChatComponent {
   }
 
   render(state) {
-    // 1. Sync Groq UI Status Elements
+    // 1. Sync Groq UI Status Elements (server-side key policy)
     const isGroq = state.settings.engine === 'groq';
-    const activeKey = state.settings.groqKey || (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GROQ_API_KEY) || '';
-    const hasKey = !!(activeKey && activeKey.trim());
     const model = state.settings.groqModel || 'llama-3.3-70b-versatile';
     const shortModelName = model.includes('70b') ? 'Llama 3.3 70B' : model.includes('8b') ? 'Llama 3.1 8B' : model;
 
     if (this.groqPill && this.groqPillText && this.groqPillDot) {
-      if (isGroq) {
-        if (hasKey) {
-          this.groqPillText.textContent = `Groq: ${shortModelName}`;
-          this.groqPillDot.className = 'pill-dot active';
-          this.groqPill.className = 'groq-model-pill connected';
-        } else {
-          this.groqPillText.textContent = `Set Groq API Key`;
-          this.groqPillDot.className = 'pill-dot pending';
-          this.groqPill.className = 'groq-model-pill pending';
-        }
-      } else {
-        this.groqPillText.textContent = `Offline Simulator`;
-        this.groqPillDot.className = 'pill-dot mock';
-        this.groqPill.className = 'groq-model-pill mock';
-      }
+      this.groqPillText.textContent = isGroq ? `Groq Server: ${shortModelName}` : 'Offline Simulator';
+      this.groqPillDot.className = isGroq ? 'pill-dot active' : 'pill-dot mock';
+      this.groqPill.className = isGroq ? 'groq-model-pill connected' : 'groq-model-pill mock';
     }
 
-    if (this.configKeyBtnText) {
-      if (isGroq) {
-        this.configKeyBtnText.textContent = hasKey ? 'Groq Key ✓' : 'Connect Groq';
-      } else {
-        this.configKeyBtnText.textContent = 'Switch to Groq';
-      }
+    if (this.configKeyBtn) {
+      this.configKeyBtn.classList.add('hidden');
     }
-
-    // Auto-show inline banner if Groq engine is active but no key is present, unless dismissed
     if (this.groqBanner) {
-      if (isGroq && !hasKey && !this.bannerManuallyToggled) {
-        this.groqBanner.classList.remove('hidden');
-      } else if (hasKey && !this.bannerManuallyToggled) {
-        this.groqBanner.classList.add('hidden');
-      }
-      if (this.inlineKeyInput && !this.inlineKeyInput.value && activeKey) {
-        this.inlineKeyInput.value = activeKey;
-      }
+      this.groqBanner.classList.add('hidden');
     }
 
     // 2. Render Message Stream

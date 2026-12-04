@@ -2,6 +2,10 @@
    AETHERPATH STYLE SYSTEM (VANILLA CSS)
    ========================================== */
 
+@import './styles/design-system.css';
+@import './styles/landing.css';
+@import './styles/workspace.css';
+
 /* 1. Core Variables & Theme Tokens */
 :root {
   --bg-primary: #0a0712;
@@ -68,11 +72,12 @@
 
 body {
   font-family: var(--font-body);
-  background-color: var(--bg-primary);
-  color: var(--text-main);
-  overflow: hidden;
-  height: 100vh;
-  width: 100vw;
+  background-color: var(--ds-bg, var(--bg-primary));
+  color: var(--ds-text, var(--text-main));
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+  width: 100%;
   position: relative;
   transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
 }

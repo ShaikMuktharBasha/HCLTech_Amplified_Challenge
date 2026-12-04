@@ -3,6 +3,16 @@
    ========================================== */
 
 import { store } from '../state.js';
+import { apiRequest } from '../services/api.js';
+import { showToast } from '../utils/toast.js';
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 export class RoadmapComponent {
   constructor() {
@@ -29,6 +39,7 @@ export class RoadmapComponent {
     this.modalResources = document.getElementById('modal-node-resources');
     this.modalToggleStatusBtn = document.getElementById('modal-btn-toggle-status');
     this.modalSkipBtn = document.getElementById('modal-btn-skip');
+    this.modalOpenWorkspaceBtn = document.getElementById('modal-btn-open-workspace');
 
     this.activeNodeId = null;
     
@@ -69,20 +80,69 @@ export class RoadmapComponent {
     });
 
     // Modal Status Toggle
-    this.modalToggleStatusBtn.addEventListener('click', () => {
-      if (this.activeNodeId) {
-        store.toggleNodeStatus(this.activeNodeId);
-        this.closeModal();
+    this.modalToggleStatusBtn.addEventListener('click', async () => {
+      if (!this.activeNodeId) return;
+      const nodeId = this.activeNodeId;
+      const state = store.loadFromStorage();
+      if (state.isLoggedIn && state.roadmap?.id) {
+        const currentNode = state.roadmap.phases.flatMap(p => p.nodes).find(n => n.id === nodeId);
+        const nextStatus = currentNode?.status === 'completed' ? 'unlocked' : 'completed';
+        try {
+          const res = await apiRequest(`/api/roadmap/module/${encodeURIComponent(nodeId)}/status`, {
+            method: 'PATCH',
+            body: { status: nextStatus }
+          });
+          if (res.roadmap) store.setRoadmap(state.activeTrackId || 'custom', res.roadmap);
+          showToast(nextStatus === 'completed' ? 'Module marked complete!' : 'Module reopened.', 'success');
+        } catch (err) {
+          showToast(err.message || 'Could not update module.', 'error');
+        }
+      } else {
+        store.toggleNodeStatus(nodeId);
       }
+      this.closeModal();
     });
 
-    // Modal Skip Toggle
-    this.modalSkipBtn.addEventListener('click', () => {
-      if (this.activeNodeId) {
-        store.toggleNodeSkip(this.activeNodeId);
-        this.closeModal();
+    // Modal Skip Toggle (requires documented override reason)
+    this.modalSkipBtn.addEventListener('click', async () => {
+      if (!this.activeNodeId) return;
+      const nodeId = this.activeNodeId;
+      const state = store.loadFromStorage();
+      if (state.isLoggedIn && state.roadmap?.id) {
+        const currentNode = state.roadmap.phases.flatMap(p => p.nodes).find(n => n.id === nodeId);
+        const isSkipped = currentNode?.status === 'skipped';
+        let overrideReason = '';
+        if (!isSkipped) {
+          overrideReason = prompt('Document why you are overriding/skipping this prerequisite (e.g. "Completed equivalent course"):') || '';
+          if (!overrideReason.trim()) return;
+        }
+        try {
+          const res = await apiRequest(`/api/roadmap/module/${encodeURIComponent(nodeId)}/status`, {
+            method: 'PATCH',
+            body: { status: isSkipped ? 'unlocked' : 'skipped', overrideReason: overrideReason.trim() }
+          });
+          if (res.roadmap) store.setRoadmap(state.activeTrackId || 'custom', res.roadmap);
+          showToast(isSkipped ? 'Module restored.' : 'Prerequisite override recorded.', 'info');
+        } catch (err) {
+          showToast(err.message || 'Could not skip module.', 'error');
+        }
+      } else {
+        store.toggleNodeSkip(nodeId);
       }
+      this.closeModal();
     });
+
+    // Open in Learning Workspace
+    if (this.modalOpenWorkspaceBtn) {
+      this.modalOpenWorkspaceBtn.addEventListener('click', () => {
+        if (this.activeNodeId) {
+          store.state.activeModuleId = this.activeNodeId;
+          store.notify();
+        }
+        this.closeModal();
+        store.setTab('workspace');
+      });
+    }
   }
 
   applySidebarConfigurations() {
@@ -134,9 +194,13 @@ export class RoadmapComponent {
       node.resources.forEach(res => {
         const li = document.createElement('li');
         const link = document.createElement('a');
-        link.href = res.url;
+        link.href = /^https?:\/\//i.test(res.url) ? res.url : '#';
         link.target = '_blank';
-        link.innerHTML = `<i data-lucide="external-link"></i> ${res.title}`;
+        link.rel = 'noopener noreferrer';
+        const icon = document.createElement('i');
+        icon.setAttribute('data-lucide', 'external-link');
+        link.appendChild(icon);
+        link.appendChild(document.createTextNode(` ${res.title}`));
         li.appendChild(link);
         this.modalResources.appendChild(li);
       });
@@ -239,7 +303,7 @@ export class RoadmapComponent {
       header.className = 'roadmap-phase-header';
       header.innerHTML = `
         <div class="phase-number">${phaseIdx + 1}</div>
-        <h4 class="phase-title">${phase.name}</h4>
+        <h4 class="phase-title">${escapeHtml(phase.name)}</h4>
       `;
       phaseWrapper.appendChild(header);
 
@@ -277,13 +341,13 @@ export class RoadmapComponent {
           </div>
           <div class="node-details-brief">
             <div class="node-title-row">
-              <span class="node-name">${node.name}</span>
-              <span class="node-type-tag ${typeTagClass}">${node.type}</span>
+              <span class="node-name">${escapeHtml(node.name)}</span>
+              <span class="node-type-tag ${typeTagClass}">${escapeHtml(node.type)}</span>
             </div>
             <div class="node-meta-row">
-              <span><i data-lucide="clock"></i> ${node.duration}</span>
-              <span><i data-lucide="sliders"></i> ${node.difficulty}</span>
-              <span><i data-lucide="dollar-sign"></i> ${node.cost || 'Free'}</span>
+              <span><i data-lucide="clock"></i> ${escapeHtml(node.duration)}</span>
+              <span><i data-lucide="sliders"></i> ${escapeHtml(node.difficulty)}</span>
+              <span><i data-lucide="dollar-sign"></i> ${escapeHtml(node.cost || 'Free')}</span>
             </div>
           </div>
         `;
