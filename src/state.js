@@ -111,6 +111,7 @@ class StateStore {
 
   hydrateFromServer(payload) {
     if (!payload || !payload.user) return;
+    const sameUser = this.state.userSession?.email === payload.user.email;
     this.state.isLoggedIn = true;
     this.state.userSession = {
       id: payload.user.id,
@@ -124,16 +125,21 @@ class StateStore {
       this.state.profile.avatarUrl = payload.user.avatarUrl;
     }
     if (payload.profile) {
-      this.state.hasCompletedOnboarding = Boolean(payload.profile.onboardingCompleted);
+      // Preserve completed onboarding if a fresh serverless /tmp container was hit for the same user
+      if (payload.profile.onboardingCompleted) {
+        this.state.hasCompletedOnboarding = true;
+      } else if (!sameUser) {
+        this.state.hasCompletedOnboarding = false;
+      }
       this.state.profile = {
         ...this.state.profile,
-        level: payload.profile.experienceLevel || this.state.profile.level,
-        commitment: payload.profile.weeklyHours || this.state.profile.commitment,
-        style: payload.profile.learningStyle || this.state.profile.style,
+        level: (payload.profile.onboardingCompleted ? payload.profile.experienceLevel : null) || this.state.profile.level,
+        commitment: (payload.profile.onboardingCompleted ? payload.profile.weeklyHours : null) || this.state.profile.commitment,
+        style: (payload.profile.onboardingCompleted ? payload.profile.learningStyle : null) || this.state.profile.style,
         interests: payload.profile.interests?.length ? payload.profile.interests : this.state.profile.interests,
-        history: (payload.profile.existingSkills || []).join(', '),
-        targetCareer: payload.profile.targetCareer || '',
-        learningDomain: payload.profile.learningDomain || '',
+        history: (payload.profile.existingSkills || []).join(', ') || this.state.profile.history,
+        targetCareer: payload.profile.targetCareer || this.state.profile.targetCareer || '',
+        learningDomain: payload.profile.learningDomain || this.state.profile.learningDomain || '',
         onboardingStep: payload.profile.onboardingStep || 1,
         onboardingDraft: payload.profile.onboardingDraft || {}
       };

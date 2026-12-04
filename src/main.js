@@ -761,20 +761,23 @@ Your personalized **${trackCopy.name}** roadmap is ready in the **Roadmap** tab.
   apiRequest('/api/auth/me')
     .then(async payload => {
       store.hydrateFromServer(payload);
-      if (payload.profile?.onboardingStep && !payload.profile?.onboardingCompleted) {
+      const effectiveCompleted = store.state.hasCompletedOnboarding;
+      if (payload.profile?.onboardingStep && !effectiveCompleted) {
         onboardingStep = payload.profile.onboardingStep;
         hydrateOnboardingInputs(payload.profile.onboardingDraft || {});
         syncOnboardingStepView();
         if (onboardingStep === 5) loadStep5DiagnosticQuestions();
-      } else if (payload.profile?.onboardingCompleted) {
+      } else if (effectiveCompleted) {
         try {
           const rm = await apiRequest('/api/roadmap');
-          if (rm.roadmap) store.setRoadmap(payload.profile.learningDomain || 'custom', rm.roadmap);
+          if (rm.roadmap) {
+            store.setRoadmap(payload.profile?.learningDomain || store.state.activeTrackId || 'custom', rm.roadmap);
+          }
         } catch {}
       }
     })
-    .catch(() => {
-      if (store.state.isLoggedIn) {
+    .catch(err => {
+      if (err?.status === 401 && store.state.isLoggedIn) {
         store.logout();
       }
     });

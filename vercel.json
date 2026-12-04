@@ -18,7 +18,7 @@
       "destination": "/api/index.js?__path=$1"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]
