@@ -464,165 +464,224 @@
   </div>
 
   <!-- 5-STEP INTELLIGENT ONBOARDING WIZARD -->
-  <div id="onboarding-overlay" class="onboarding-container hidden">
-    <div class="onboarding-card glass-panel animate-fade-in" style="max-width: 680px;">
-      <div class="onboarding-header">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <h2>Setup Your Learning Profile</h2>
-          <span class="ds-badge" id="onboarding-save-status">Progress saved</span>
+  <div id="onboarding-overlay" class="ob-shell hidden">
+    <div class="ob-card">
+      <div class="ob-topbar">
+        <div class="ob-brand">
+          <span class="ob-brand-mark" aria-hidden="true">A</span>
+          <span>AetherPath — Learning Profile Setup</span>
         </div>
-        <div class="onboarding-steps">
-          <div class="step-indicator active" data-step="1">1</div>
-          <div class="step-line"></div>
-          <div class="step-indicator" data-step="2">2</div>
-          <div class="step-line"></div>
-          <div class="step-indicator" data-step="3">3</div>
-          <div class="step-line"></div>
-          <div class="step-indicator" data-step="4">4</div>
-          <div class="step-line"></div>
-          <div class="step-indicator" data-step="5">5</div>
-        </div>
+        <span class="ds-badge" id="onboarding-save-status">Progress saved</span>
       </div>
-      <div class="onboarding-body">
-        
-        <!-- Step 1: Career Direction -->
-        <div class="onboarding-step-pane active" data-step="1">
-          <h3>Step 1: Career Direction</h3>
-          <p class="pane-subtitle">Define your target career and domain so AetherPath can calibrate your curriculum.</p>
-          <div class="form-group" style="margin-top: 10px;">
-            <label for="onboarding-track">Learning Domain / Primary Track</label>
-            <select id="onboarding-track">
-              <option value="frontend" selected>Frontend Web Development</option>
-              <option value="backend">Backend Web Development</option>
-              <option value="datascience">Data Science &amp; Analytics</option>
-              <option value="aiml">AI &amp; Machine Learning Engineering</option>
-            </select>
+
+      <div class="ob-layout">
+        <!-- Left Step Rail -->
+        <aside class="ob-rail" aria-label="Onboarding Steps">
+          <div class="ob-rail-title">Setup Steps</div>
+          <div class="ob-rail-item">
+            <div class="step-indicator active" data-step="1">1</div>
+            <div class="ob-rail-meta">
+              <span class="ob-rail-label">Career Direction</span>
+              <span class="ob-rail-sub">Target role &amp; domain</span>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="onboarding-target-career">Target Career Role</label>
-            <input type="text" id="onboarding-target-career" value="Full Stack Software Engineer" placeholder="e.g. Full Stack Developer, ML Engineer">
+          <div class="ob-rail-item">
+            <div class="step-indicator" data-step="2">2</div>
+            <div class="ob-rail-meta">
+              <span class="ob-rail-label">Existing Knowledge</span>
+              <span class="ob-rail-sub">Skills &amp; experience</span>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="onboarding-interests">Specific Interests (comma separated)</label>
-            <input type="text" id="onboarding-interests" value="JavaScript, React, APIs, Databases">
+          <div class="ob-rail-item">
+            <div class="step-indicator" data-step="3">3</div>
+            <div class="ob-rail-meta">
+              <span class="ob-rail-label">Preferences</span>
+              <span class="ob-rail-sub">Weekly hours &amp; pace</span>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="onboarding-outcome">Desired Career Outcome</label>
-            <input type="text" id="onboarding-outcome" placeholder="e.g. Land a junior developer role, build production SaaS apps">
+          <div class="ob-rail-item">
+            <div class="step-indicator" data-step="4">4</div>
+            <div class="ob-rail-meta">
+              <span class="ob-rail-label">Goals</span>
+              <span class="ob-rail-sub">Timeline &amp; outcomes</span>
+            </div>
+          </div>
+          <div class="ob-rail-item">
+            <div class="step-indicator" data-step="5">5</div>
+            <div class="ob-rail-meta">
+              <span class="ob-rail-label">Skill Assessment</span>
+              <span class="ob-rail-sub">5-question diagnostic</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Form Content -->
+        <div class="ob-main">
+          <div class="ob-body">
+            <!-- Step 1: Career Direction -->
+            <div class="onboarding-step-pane active" data-step="1">
+              <div class="ob-pane-head">
+                <h3>Career Direction</h3>
+                <p>Define your target role and domain so AetherPath can structure your curriculum.</p>
+              </div>
+              <div class="ob-grid-2">
+                <div class="form-group">
+                  <label for="onboarding-track">Learning Domain</label>
+                  <select id="onboarding-track">
+                    <option value="frontend" selected>Frontend Web Development</option>
+                    <option value="backend">Backend Web Development</option>
+                    <option value="datascience">Data Science &amp; Analytics</option>
+                    <option value="aiml">AI &amp; Machine Learning Engineering</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="onboarding-target-career">Target Career Role</label>
+                  <input type="text" id="onboarding-target-career" value="Full Stack Software Engineer" placeholder="e.g. Full Stack Developer, ML Engineer">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="onboarding-interests">Specific Interests (comma separated)</label>
+                <input type="text" id="onboarding-interests" value="JavaScript, React, APIs, Databases">
+              </div>
+              <div class="form-group">
+                <label for="onboarding-outcome">Desired Career Outcome</label>
+                <input type="text" id="onboarding-outcome" placeholder="e.g. Land a junior developer role, build production SaaS apps">
+              </div>
+            </div>
+
+            <!-- Step 2: Existing Knowledge -->
+            <div class="onboarding-step-pane" data-step="2">
+              <div class="ob-pane-head">
+                <h3>Existing Knowledge</h3>
+                <p>Share your current background. Self-assessed skills will be verified in Step 5.</p>
+              </div>
+              <div class="ob-grid-2">
+                <div class="form-group">
+                  <label for="onboarding-level">Self-Assessed Level</label>
+                  <select id="onboarding-level">
+                    <option value="Beginner" selected>Beginner (No or little coding)</option>
+                    <option value="Intermediate">Intermediate (Functions, loops, apps)</option>
+                    <option value="Advanced">Advanced (Engineer / CS degree)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="onboarding-languages">Programming Languages</label>
+                  <input type="text" id="onboarding-languages" placeholder="e.g. JavaScript, Python, Java">
+                </div>
+              </div>
+              <div class="ob-grid-2">
+                <div class="form-group">
+                  <label for="onboarding-history">Existing Skills (comma separated)</label>
+                  <input type="text" id="onboarding-history" placeholder="e.g. HTML, CSS, Git, SQL" value="">
+                </div>
+                <div class="form-group">
+                  <label for="onboarding-tools">Tools &amp; Technologies</label>
+                  <input type="text" id="onboarding-tools" placeholder="e.g. VS Code, React, Docker">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="onboarding-projects">Previous Projects (optional)</label>
+                <textarea id="onboarding-projects" rows="2" placeholder="Briefly describe any projects you have built..."></textarea>
+              </div>
+            </div>
+
+            <!-- Step 3: Learning Preferences -->
+            <div class="onboarding-step-pane" data-step="3">
+              <div class="ob-pane-head">
+                <h3>Learning Preferences</h3>
+                <p>Customize your weekly cadence, format, and pace.</p>
+              </div>
+              <div class="ob-grid-2">
+                <div class="form-group">
+                  <label for="onboarding-commitment">Weekly Available Hours</label>
+                  <select id="onboarding-commitment">
+                    <option value="3-5">Light (3–5 hours/week)</option>
+                    <option value="5-10" selected>Steady (5–10 hours/week)</option>
+                    <option value="10-20">Dedicated (10–20 hours/week)</option>
+                    <option value="20+">Intense (20+ hours/week)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="onboarding-pace">Learning Pace</label>
+                  <select id="onboarding-pace">
+                    <option value="standard" selected>Standard Pace</option>
+                    <option value="accelerated">Accelerated (Fast Track)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="ob-grid-2">
+                <div class="form-group">
+                  <label for="onboarding-style">Preferred Learning Style</label>
+                  <select id="onboarding-style">
+                    <option value="practical" selected>Project-focused (Hands-on labs)</option>
+                    <option value="balanced">Balanced (Readings &amp; exercises)</option>
+                    <option value="theoretical">Concept-focused (Docs &amp; theory)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="onboarding-course-vs-project">Course vs. Project Mix</label>
+                  <select id="onboarding-course-vs-project">
+                    <option value="projects_first">Projects First</option>
+                    <option value="balanced" selected>Balanced (50% / 50%)</option>
+                    <option value="courses_first">Courses First</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="onboarding-pref-lang">Preferred Language</label>
+                <input type="text" id="onboarding-pref-lang" value="English">
+              </div>
+            </div>
+
+            <!-- Step 4: Goals -->
+            <div class="onboarding-step-pane" data-step="4">
+              <div class="ob-pane-head">
+                <h3>Learning Goals</h3>
+                <p>Set concrete short-term and long-term milestones.</p>
+              </div>
+              <div class="ob-grid-2">
+                <div class="form-group">
+                  <label for="onboarding-timeframe">Target Completion Period</label>
+                  <select id="onboarding-timeframe">
+                    <option value="3 months">Accelerated (3 Months)</option>
+                    <option value="6 months" selected>Standard (6 Months)</option>
+                    <option value="12 months">Self-paced (12 Months)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="onboarding-specialization">Desired Specialization</label>
+                  <input type="text" id="onboarding-specialization" placeholder="e.g. React + Node.js, Applied NLP">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="onboarding-short-goals">Short-Term Goals (next 4 weeks)</label>
+                <input type="text" id="onboarding-short-goals" placeholder="e.g. Complete fundamentals and ship first portfolio project">
+              </div>
+              <div class="form-group">
+                <label for="onboarding-long-goals">Long-Term Goals (6–12 months)</label>
+                <input type="text" id="onboarding-long-goals" placeholder="e.g. Master full-stack architecture and pass technical interviews">
+              </div>
+            </div>
+
+            <!-- Step 5: Diagnostic Skill Assessment -->
+            <div class="onboarding-step-pane" data-step="5">
+              <div class="ob-pane-head">
+                <h3>Diagnostic Skill Assessment</h3>
+                <p>Answer 5 quick questions so we can verify your starting level and detect skill gaps.</p>
+              </div>
+              <div id="onboarding-assessment-container" class="ob-assessment-list">
+                <p style="font-size: 0.85rem; color: var(--ds-text-muted);">Loading diagnostic questions...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ob-footer">
+            <button type="button" class="ds-btn ds-btn-secondary hidden" id="onboarding-prev-btn">Back</button>
+            <div class="ob-footer-right">
+              <button type="button" class="ds-btn ds-btn-primary" id="onboarding-next-btn">Next <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i></button>
+            </div>
           </div>
         </div>
-
-        <!-- Step 2: Existing Knowledge -->
-        <div class="onboarding-step-pane" data-step="2">
-          <h3>Step 2: Existing Knowledge</h3>
-          <p class="pane-subtitle">Share your current background. Self-assessed skills will be verified in Step 5.</p>
-          <div class="form-group" style="margin-top: 10px;">
-            <label for="onboarding-level">Self-Assessed Experience Level</label>
-            <select id="onboarding-level">
-              <option value="Beginner" selected>Beginner (Little or no coding background)</option>
-              <option value="Intermediate">Intermediate (Understand functions, loops, basic projects)</option>
-              <option value="Advanced">Advanced (Professional engineer / technical degree)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="onboarding-history">Existing Skills (comma separated)</label>
-            <input type="text" id="onboarding-history" placeholder="e.g. HTML, CSS, Git, SQL" value="">
-          </div>
-          <div class="form-group">
-            <label for="onboarding-languages">Programming Languages</label>
-            <input type="text" id="onboarding-languages" placeholder="e.g. JavaScript, Python, Java">
-          </div>
-          <div class="form-group">
-            <label for="onboarding-tools">Tools &amp; Technologies</label>
-            <input type="text" id="onboarding-tools" placeholder="e.g. VS Code, React, Docker, PostgreSQL">
-          </div>
-          <div class="form-group">
-            <label for="onboarding-projects">Previous Projects (optional)</label>
-            <textarea id="onboarding-projects" rows="2" placeholder="Briefly describe any projects you have built..."></textarea>
-          </div>
-        </div>
-
-        <!-- Step 3: Learning Preferences -->
-        <div class="onboarding-step-pane" data-step="3">
-          <h3>Step 3: Learning Preferences</h3>
-          <p class="pane-subtitle">Customize your weekly cadence, format, and pace.</p>
-          <div class="form-group" style="margin-top: 10px;">
-            <label for="onboarding-commitment">Weekly Available Hours</label>
-            <select id="onboarding-commitment">
-              <option value="3-5">Light (3-5 hours/week)</option>
-              <option value="5-10" selected>Steady (5-10 hours/week)</option>
-              <option value="10-20">Dedicated (10-20 hours/week)</option>
-              <option value="20+">Intense (20+ hours/week)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="onboarding-style">Preferred Learning Style</label>
-            <select id="onboarding-style">
-              <option value="practical" selected>Project-focused (Hands-on labs &amp; repositories)</option>
-              <option value="balanced">Balanced (Mix of readings and exercises)</option>
-              <option value="theoretical">Concept-focused (In-depth documentation &amp; theory)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="onboarding-pace">Learning Pace</label>
-            <select id="onboarding-pace">
-              <option value="standard" selected>Standard Pace</option>
-              <option value="accelerated">Accelerated (Fast Track)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="onboarding-course-vs-project">Course vs. Project Preference</label>
-            <select id="onboarding-course-vs-project">
-              <option value="projects_first">Projects First (Learn by building)</option>
-              <option value="balanced" selected>Balanced (50% Courses / 50% Projects)</option>
-              <option value="courses_first">Courses First (Structured theory before building)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="onboarding-pref-lang">Preferred Language</label>
-            <input type="text" id="onboarding-pref-lang" value="English">
-          </div>
-        </div>
-
-        <!-- Step 4: Goals -->
-        <div class="onboarding-step-pane" data-step="4">
-          <h3>Step 4: Learning Goals</h3>
-          <p class="pane-subtitle">Set concrete short-term and long-term milestones.</p>
-          <div class="form-group" style="margin-top: 10px;">
-            <label for="onboarding-timeframe">Target Completion Period</label>
-            <select id="onboarding-timeframe">
-              <option value="3 months">Accelerated (3 Months)</option>
-              <option value="6 months" selected>Standard (6 Months)</option>
-              <option value="12 months">Self-paced (12 Months)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="onboarding-short-goals">Short-Term Goals (next 4 weeks)</label>
-            <input type="text" id="onboarding-short-goals" placeholder="e.g. Complete fundamentals and ship first portfolio project">
-          </div>
-          <div class="form-group">
-            <label for="onboarding-long-goals">Long-Term Goals (6–12 months)</label>
-            <input type="text" id="onboarding-long-goals" placeholder="e.g. Master full-stack architecture and pass technical interviews">
-          </div>
-          <div class="form-group">
-            <label for="onboarding-specialization">Desired Specialization</label>
-            <input type="text" id="onboarding-specialization" placeholder="e.g. React + Node.js, Applied NLP, Data Engineering">
-          </div>
-        </div>
-
-        <!-- Step 5: Diagnostic Skill Assessment -->
-        <div class="onboarding-step-pane" data-step="5">
-          <h3>Step 5: Diagnostic Skill Assessment</h3>
-          <p class="pane-subtitle">Answer 5 quick questions so we can verify your starting level and detect skill gaps.</p>
-          <div id="onboarding-assessment-container" style="display: flex; flex-direction: column; gap: 14px; max-height: 360px; overflow-y: auto; padding-right: 6px;">
-            <p style="font-size: 0.85rem; color: var(--ds-text-muted);">Loading diagnostic questions...</p>
-          </div>
-        </div>
-
-      </div>
-      <div class="onboarding-footer">
-        <button class="btn btn-secondary hidden" id="onboarding-prev-btn">Back</button>
-        <button class="btn btn-primary btn-with-icon" id="onboarding-next-btn">Next <i data-lucide="arrow-right"></i></button>
       </div>
     </div>
   </div>

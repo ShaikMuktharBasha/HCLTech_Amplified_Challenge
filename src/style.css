@@ -4,6 +4,7 @@
 
 @import './styles/design-system.css';
 @import './styles/landing.css';
+@import './styles/onboarding.css';
 @import './styles/workspace.css';
 
 /* 1. Core Variables & Theme Tokens */
