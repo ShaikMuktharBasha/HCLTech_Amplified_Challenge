@@ -1,0 +1,290 @@
+/* ==========================================
+   AETHERPATH — CLEAN SAAS DASHBOARD UI
+   ========================================== */
+
+.db-root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Welcome & Continue Learning Hero Banner */
+.db-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+
+.db-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.db-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ds-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.db-hero-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ds-text);
+}
+
+.db-hero-sub {
+  font-size: 0.86rem;
+  color: var(--ds-text-secondary);
+}
+
+.db-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 4-Column KPI Strip */
+.db-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.db-kpi-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.db-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ds-text-muted);
+}
+
+.db-kpi-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+  color: var(--ds-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.db-kpi-icon i {
+  width: 15px;
+  height: 15px;
+}
+
+.db-kpi-val-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.db-kpi-val {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-text);
+}
+
+.db-kpi-sub {
+  font-size: 0.78rem;
+  color: var(--ds-text-muted);
+}
+
+/* Main 2-Column Content Grid */
+.db-main-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.db-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.db-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.db-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.db-card-head h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ds-text);
+}
+
+.db-card-body {
+  padding: 18px 20px;
+}
+
+/* Clean Skill Proficiency Bars */
+.db-skill-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.db-skill-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.db-skill-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.db-skill-bar-name {
+  font-weight: 500;
+  color: var(--ds-text);
+}
+
+.db-skill-bar-pct {
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-text-muted);
+}
+
+/* Clean Next Action Card */
+.db-next-card {
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.db-next-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ds-text);
+  margin-bottom: 6px;
+}
+
+.db-next-desc {
+  font-size: 0.84rem;
+  color: var(--ds-text-secondary);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.db-next-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.db-next-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Milestone Checklist */
+.db-milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.db-milestone-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-bg-subtle);
+  transition: border-color 150ms ease;
+}
+
+.db-milestone-row:hover {
+  border-color: var(--ds-border-strong);
+}
+
+.db-milestone-row.completed {
+  opacity: 0.72;
+}
+
+.db-milestone-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.db-milestone-name {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ds-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-milestone-sub {
+  font-size: 0.72rem;
+  color: var(--ds-text-muted);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .db-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .db-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .db-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .db-hero {
+    padding: 18px;
+  }
+}

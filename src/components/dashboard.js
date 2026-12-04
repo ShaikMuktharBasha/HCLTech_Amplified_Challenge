@@ -4,6 +4,7 @@
 
 import { store } from '../state.js';
 import { apiRequest } from '../services/api.js';
+import { showToast } from '../utils/toast.js';
 
 function escapeHtml(str = '') {
   return String(str)
@@ -15,74 +16,105 @@ function escapeHtml(str = '') {
 
 export class DashboardComponent {
   constructor() {
+    this.welcomeTitle = document.getElementById('db-welcome-title');
+    this.welcomeSub = document.getElementById('db-welcome-sub');
+    this.stageBadge = document.getElementById('db-active-stage-badge');
+    this.streakDaysEl = document.getElementById('dashboard-streak-days');
+
     this.progressPct = document.getElementById('dashboard-progress-pct');
     this.progressRatio = document.getElementById('dashboard-progress-ratio');
     this.progressFill = document.getElementById('dashboard-progress-fill');
-    
+
     this.completedCourses = document.getElementById('dashboard-completed-courses');
     this.completedMilestones = document.getElementById('dashboard-completed-milestones');
     this.totalMilestones = document.getElementById('dashboard-total-milestones');
-    
+
     this.skillsChartContainer = document.getElementById('skills-chart-container');
     this.nextActionContainer = document.getElementById('next-action-container');
     this.milestonesList = document.getElementById('dashboard-milestones-list');
     this.milestoneCounter = document.getElementById('dashboard-milestone-counter');
     this.skillsGapContainer = document.getElementById('skills-gap-container');
+
+    this.initStaticActions();
+  }
+
+  initStaticActions() {
+    document.getElementById('db-btn-open-roadmap')?.addEventListener('click', () => store.setTab('roadmap'));
+    document.getElementById('db-btn-ask-aetheria')?.addEventListener('click', () => store.setTab('chat'));
+    document.getElementById('db-btn-continue-learning')?.addEventListener('click', () => {
+      const state = store.loadFromStorage();
+      const firstUnlocked = state.roadmap?.phases?.flatMap(p => p.nodes).find(n => n.status === 'unlocked');
+      if (firstUnlocked) {
+        store.state.activeModuleId = firstUnlocked.id;
+        store.notify();
+        store.setTab('workspace');
+      } else {
+        store.setTab('roadmap');
+      }
+    });
   }
 
   render(state) {
+    if (this.welcomeTitle) {
+      const firstName = (state.profile?.name || 'Learner').split(' ')[0];
+      this.welcomeTitle.textContent = `Welcome back, ${firstName}`;
+    }
+
+    if (state.isLoggedIn && this.streakDaysEl) {
+      apiRequest('/api/analytics/summary')
+        .then(data => {
+          if (this.streakDaysEl) this.streakDaysEl.textContent = String(data.streakDays || 0);
+        })
+        .catch(() => {});
+    }
+
     if (!state.roadmap) {
       this.renderEmptyDashboard();
       return;
     }
 
-    // 1. Gather all tasks/nodes
     const allNodes = [];
+    let currentStageName = state.roadmap.phases[0]?.name || 'Active Learning Path';
     state.roadmap.phases.forEach(phase => {
-      phase.nodes.forEach(node => {
-        allNodes.push(node);
-      });
+      const hasUnlocked = (phase.nodes || []).some(n => n.status === 'unlocked');
+      if (hasUnlocked) currentStageName = phase.name;
+      (phase.nodes || []).forEach(node => allNodes.push(node));
     });
+
+    if (this.stageBadge) this.stageBadge.textContent = currentStageName;
+    if (this.welcomeSub) {
+      this.welcomeSub.textContent = `${state.roadmap.name} • ${state.profile?.commitment || '5-10'} hrs/week (${state.profile?.level || 'Beginner'})`;
+    }
 
     const totalTasks = allNodes.length;
     const completedTasks = allNodes.filter(n => n.status === 'completed').length;
     const skippedTasks = allNodes.filter(n => n.status === 'skipped').length;
-    
-    // Effective progress counts skipped as completed/passed
     const progressPercent = totalTasks > 0 ? Math.round(((completedTasks + skippedTasks) / totalTasks) * 100) : 0;
 
-    // 2. Update Progress metrics
     this.progressPct.textContent = `${progressPercent}%`;
     this.progressRatio.textContent = `${completedTasks + skippedTasks} / ${totalTasks} Tasks`;
     this.progressFill.style.width = `${progressPercent}%`;
 
-    // 3. Completed courses count
     const completedCoursesCount = allNodes.filter(n => n.type === 'course' && n.status === 'completed').length;
     this.completedCourses.textContent = completedCoursesCount;
 
-    // 4. Milestone metrics (Projects + Assessments)
     const milestoneNodes = allNodes.filter(n => n.type === 'project' || n.type === 'assessment');
     const totalMilestonesCount = milestoneNodes.length;
     const completedMilestonesCount = milestoneNodes.filter(n => n.status === 'completed' || n.status === 'skipped').length;
-    
+
     this.completedMilestones.textContent = completedMilestonesCount;
     this.totalMilestones.textContent = `/ ${totalMilestonesCount} Total`;
     this.milestoneCounter.textContent = `${completedMilestonesCount}/${totalMilestonesCount}`;
 
-    // 5. Render Next Best Action
-    this.renderNextBestAction(allNodes);
-
-    // 6. Render Milestone list
-    this.renderMilestoneList(milestoneNodes);
-
-    // 7. Render dynamic SVG Skills Radar Chart
+    this.renderNextBestAction(allNodes, state);
+    this.renderMilestoneList(milestoneNodes, state);
     this.renderSkillsChart(allNodes, state.roadmap.skills || []);
-
-    // 8. Render Skill-Gap Diagnostics
     this.renderSkillGap(state);
   }
 
   renderEmptyDashboard() {
+    if (this.stageBadge) this.stageBadge.textContent = 'No Active Path';
+    if (this.welcomeSub) this.welcomeSub.textContent = 'Generate a personalized roadmap with Aetheria to start tracking your progress.';
     this.progressPct.textContent = '0%';
     this.progressRatio.textContent = '0/0 Tasks';
     this.progressFill.style.width = '0%';
@@ -92,31 +124,20 @@ export class DashboardComponent {
     this.milestoneCounter.textContent = '0/0';
 
     this.nextActionContainer.innerHTML = `
-      <p class="empty-action">Describe your career objectives to the AI Coach in the tab below to generate your path.</p>
-      <button class="btn btn-secondary w-full" id="dash-btn-go-chat" style="margin-top: 10px;">
-        <i data-lucide="message-square-code"></i> AI Coach Chat
+      <p style="font-size: 0.85rem; color: var(--ds-text-secondary); margin-bottom: 12px;">Describe your career objectives to Aetheria or generate a path from your profile.</p>
+      <button class="ds-btn ds-btn-primary ds-btn-sm" id="dash-btn-go-chat">
+        <i data-lucide="bot" style="width: 14px; height: 14px;"></i> Open Aetheria AI
       </button>
     `;
-    
-    const goChat = document.getElementById('dash-btn-go-chat');
-    if (goChat) {
-      goChat.addEventListener('click', () => store.setTab('chat'));
-    }
+    document.getElementById('dash-btn-go-chat')?.addEventListener('click', () => store.setTab('chat'));
 
     this.milestonesList.innerHTML = `<p class="empty-list">No roadmap active yet.</p>`;
-
-    this.skillsChartContainer.innerHTML = `
-      <div class="no-data-msg">
-        <i data-lucide="activity"></i>
-        <p>Select or generate a path to visualize your skill development</p>
-      </div>
-    `;
-
+    this.skillsChartContainer.innerHTML = `<p class="empty-list">Select or generate a path to visualize your skill development.</p>`;
     if (this.skillsGapContainer) {
       this.skillsGapContainer.innerHTML = `<p class="empty-list">Complete onboarding or select a path to analyze skill gaps.</p>`;
     }
 
-    lucide.createIcons();
+    if (window.lucide) window.lucide.createIcons();
   }
 
   renderSkillGap(state) {
@@ -139,7 +160,7 @@ export class DashboardComponent {
                     <th>Gap</th>
                     <th>Priority</th>
                     <th>Status</th>
-                    <th>Verified Resource</th>
+                    <th>Resource</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -168,9 +189,7 @@ export class DashboardComponent {
             </div>
           `;
         })
-        .catch(() => {
-          this.renderLocalSkillGap(state);
-        });
+        .catch(() => this.renderLocalSkillGap(state));
       return;
     }
 
@@ -179,133 +198,143 @@ export class DashboardComponent {
 
   renderLocalSkillGap(state) {
     if (!state.skillGap || !this.skillsGapContainer) return;
-
     const { target, acquired, missing } = state.skillGap;
-
     this.skillsGapContainer.innerHTML = `
       <div class="skill-gap-layout">
-        <div class="skill-gap-section animate-fade-in" style="animation-delay: 0.1s;">
+        <div class="skill-gap-section">
           <span class="skill-gap-title">Target capabilities</span>
           <div class="skill-gap-tags">
             ${target.map(s => `<span class="skill-gap-tag target">${escapeHtml(s)}</span>`).join('')}
           </div>
         </div>
-        <div class="skill-gap-section animate-fade-in" style="animation-delay: 0.2s;">
+        <div class="skill-gap-section">
           <span class="skill-gap-title">Your acquired skills</span>
           <div class="skill-gap-tags">
             ${acquired.length > 0
               ? acquired.map(s => `<span class="skill-gap-tag acquired"><i data-lucide="check"></i> ${escapeHtml(s)}</span>`).join('')
-              : '<span style="font-size: 0.8rem; color: var(--text-muted); font-style: italic; padding-left: 4px;">No matching skills acquired yet.</span>'}
+              : '<span style="font-size: 0.8rem; color: var(--ds-text-muted);">No matching skills acquired yet.</span>'}
           </div>
         </div>
-        <div class="skill-gap-section animate-fade-in" style="animation-delay: 0.3s;">
-          <span class="skill-gap-title">Outstanding Skill Gaps (Targeted in Roadmap)</span>
+        <div class="skill-gap-section">
+          <span class="skill-gap-title">Outstanding Skill Gaps</span>
           <div class="skill-gap-tags">
             ${missing.length > 0
               ? missing.map(s => `<span class="skill-gap-tag missing"><i data-lucide="compass"></i> ${escapeHtml(s)}</span>`).join('')
-              : '<span class="skill-gap-tag acquired"><i data-lucide="award"></i> No remaining gaps! You are fully qualified.</span>'}
+              : '<span class="skill-gap-tag acquired"><i data-lucide="award"></i> No remaining gaps!</span>'}
           </div>
         </div>
       </div>
     `;
-
-    lucide.createIcons();
+    if (window.lucide) window.lucide.createIcons();
   }
 
-  renderNextBestAction(allNodes) {
-    // Find the first non-completed, non-skipped node that is 'unlocked'
+  async toggleModuleCompletion(node, state) {
+    if (state.isLoggedIn && state.roadmap?.id) {
+      const nextStatus = node.status === 'completed' ? 'unlocked' : 'completed';
+      try {
+        const res = await apiRequest(`/api/roadmap/module/${encodeURIComponent(node.id)}/status`, {
+          method: 'PATCH',
+          body: { status: nextStatus }
+        });
+        if (res.roadmap) store.setRoadmap(state.activeTrackId || 'custom', res.roadmap);
+        showToast(nextStatus === 'completed' ? 'Module marked complete!' : 'Module reopened.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Could not update module.', 'error');
+      }
+    } else {
+      store.toggleNodeStatus(node.id);
+    }
+  }
+
+  renderNextBestAction(allNodes, state) {
     const nextActionNode = allNodes.find(n => n.status === 'unlocked');
 
     if (nextActionNode) {
-      let icon = 'graduation-cap';
-      let tagText = 'Next Module';
-      if (nextActionNode.type === 'project') {
-        icon = 'folder-git-2';
-        tagText = 'Core Project';
-      } else if (nextActionNode.type === 'assessment') {
-        icon = 'award';
-        tagText = 'Assessment';
-      }
+      let tagText = 'Course';
+      if (nextActionNode.type === 'project') tagText = 'Project';
+      else if (nextActionNode.type === 'assessment') tagText = 'Assessment';
 
       this.nextActionContainer.innerHTML = `
-        <div class="next-action-content">
-          <div class="next-action-title">
-            <i data-lucide="${icon}" style="width: 16px; height: 16px; color: var(--secondary); display: inline; vertical-align: middle; margin-right: 6px;"></i>
-            ${nextActionNode.name}
-          </div>
-          <p class="next-action-desc">${nextActionNode.description}</p>
-          <div class="next-action-meta">
-            <span class="next-action-tag">${tagText}</span>
-            <span style="font-size: 0.8rem; color: var(--text-muted);"><i data-lucide="clock" style="width: 12px; height: 12px; display: inline; vertical-align: middle;"></i> ${nextActionNode.duration}</span>
-          </div>
-          <button class="btn btn-primary w-full" id="dash-btn-complete-action" style="margin-top: 8px;">
-            <i data-lucide="check"></i> Mark Complete
+        <div class="db-next-title">${escapeHtml(nextActionNode.name)}</div>
+        <p class="db-next-desc">${escapeHtml(nextActionNode.description)}</p>
+        <div class="db-next-meta">
+          <span class="ds-badge ds-badge-accent">${escapeHtml(tagText)}</span>
+          <span class="ds-badge"><i data-lucide="clock" style="width: 12px; height: 12px;"></i> ${escapeHtml(nextActionNode.duration)}</span>
+          <span class="ds-badge">${escapeHtml(nextActionNode.difficulty || 'Beginner')}</span>
+        </div>
+        <div class="db-next-actions">
+          <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" id="dash-btn-open-workspace" style="flex: 1;">
+            <i data-lucide="book-open" style="width: 14px; height: 14px;"></i> Open in Workspace
+          </button>
+          <button type="button" class="ds-btn ds-btn-secondary ds-btn-sm" id="dash-btn-complete-action">
+            <i data-lucide="check" style="width: 14px; height: 14px;"></i> Complete
           </button>
         </div>
       `;
 
-      document.getElementById('dash-btn-complete-action').addEventListener('click', () => {
-        store.toggleNodeStatus(nextActionNode.id);
+      document.getElementById('dash-btn-open-workspace')?.addEventListener('click', () => {
+        store.state.activeModuleId = nextActionNode.id;
+        store.notify();
+        store.setTab('workspace');
       });
 
+      document.getElementById('dash-btn-complete-action')?.addEventListener('click', () => {
+        this.toggleModuleCompletion(nextActionNode, state);
+      });
     } else {
-      // Check if everything is finished
       const unfinished = allNodes.filter(n => n.status !== 'completed' && n.status !== 'skipped');
       if (unfinished.length === 0) {
         this.nextActionContainer.innerHTML = `
-          <div class="next-action-content" style="text-align: center; padding: 10px 0;">
-            <i data-lucide="party-popper" class="glow-icon pulse" style="width: 36px; height: 36px; margin: 0 auto 10px auto;"></i>
-            <div class="next-action-title">Path Fully Complete!</div>
-            <p class="next-action-desc">Outstanding work! You have finished all courses, assessments, and projects in this path.</p>
+          <div style="text-align: center; padding: 12px 0;">
+            <div class="db-next-title">Path Fully Complete</div>
+            <p class="db-next-desc" style="margin-bottom: 0;">You have completed all courses, assessments, and projects in this learning path.</p>
           </div>
         `;
       } else {
-        // Fallback (prerequisites locked)
         this.nextActionContainer.innerHTML = `
-          <div class="next-action-content">
-            <p class="empty-action">Prerequisites locked. Complete earlier nodes to unlock the next action.</p>
-          </div>
+          <p class="db-next-desc" style="margin-bottom: 0;">Complete earlier unlocked prerequisites to unlock the next action.</p>
         `;
       }
     }
-    lucide.createIcons();
+    if (window.lucide) window.lucide.createIcons();
   }
 
-  renderMilestoneList(milestoneNodes) {
+  renderMilestoneList(milestoneNodes, state) {
     if (milestoneNodes.length === 0) {
       this.milestonesList.innerHTML = `<p class="empty-list">No milestones in this track configuration.</p>`;
       return;
     }
 
     this.milestonesList.innerHTML = '';
-    
+
     milestoneNodes.forEach(node => {
       const isCompleted = node.status === 'completed' || node.status === 'skipped';
       const isLocked = node.status === 'locked';
-      
+
       const itemEl = document.createElement('div');
-      itemEl.className = `milestone-item ${isCompleted ? 'completed' : ''}`;
-      
-      // Determine status label
+      itemEl.className = `db-milestone-row ${isCompleted ? 'completed' : ''}`;
+
       let statusLabel = 'Locked';
-      if (node.status === 'unlocked') statusLabel = 'Available';
-      else if (node.status === 'completed') statusLabel = 'Completed';
-      else if (node.status === 'skipped') statusLabel = 'Skipped';
+      let badgeClass = '';
+      if (node.status === 'unlocked') { statusLabel = 'Unlocked'; badgeClass = 'ds-badge-accent'; }
+      else if (node.status === 'completed') { statusLabel = 'Completed'; badgeClass = 'ds-badge-success'; }
+      else if (node.status === 'skipped') { statusLabel = 'Skipped'; badgeClass = 'ds-badge-warning'; }
 
       itemEl.innerHTML = `
-        <input type="checkbox" class="milestone-checkbox" 
-          ${isCompleted ? 'checked' : ''} 
-          ${isLocked ? 'disabled' : ''} 
-          data-id="${node.id}">
-        <div class="milestone-details">
-          <span class="milestone-name">${node.name}</span>
-          <span class="milestone-status">${statusLabel} • ${node.type.toUpperCase()}</span>
+        <input type="checkbox" class="milestone-checkbox"
+          ${isCompleted ? 'checked' : ''}
+          ${isLocked ? 'disabled' : ''}
+          data-id="${escapeHtml(node.id)}"
+          style="width: 16px; height: 16px; cursor: pointer;">
+        <div class="db-milestone-info">
+          <span class="db-milestone-name">${escapeHtml(node.name)}</span>
+          <span class="db-milestone-sub">${escapeHtml(node.type.toUpperCase())} • ${escapeHtml(node.duration)}</span>
         </div>
+        <span class="ds-badge ${badgeClass}">${escapeHtml(statusLabel)}</span>
       `;
 
-      // Tick checkbox event
-      itemEl.querySelector('.milestone-checkbox').addEventListener('change', () => {
-        store.toggleNodeStatus(node.id);
+      itemEl.querySelector('.milestone-checkbox')?.addEventListener('change', () => {
+        this.toggleModuleCompletion(node, state);
       });
 
       this.milestonesList.appendChild(itemEl);
@@ -313,148 +342,30 @@ export class DashboardComponent {
   }
 
   renderSkillsChart(allNodes, trackSkills) {
-    if (trackSkills.length === 0) {
-      this.skillsChartContainer.innerHTML = `
-        <div class="no-data-msg">
-          <i data-lucide="info"></i>
-          <p>No predefined skills found in this path.</p>
-        </div>
-      `;
-      lucide.createIcons();
+    if (!trackSkills || trackSkills.length === 0) {
+      this.skillsChartContainer.innerHTML = `<p class="empty-list">No predefined skills found in this path.</p>`;
       return;
     }
 
-    // Calculate skill proficiencies:
-    // For each skill, gather nodes that target it.
-    // Proficiency = Completed nodes targeting it / Total nodes targeting it.
-    const proficiencies = {};
-    trackSkills.forEach(skill => {
+    const rowsHtml = trackSkills.slice(0, 8).map(skill => {
       const skillNodes = allNodes.filter(node => node.skills && node.skills.includes(skill));
-      
-      if (skillNodes.length === 0) {
-        proficiencies[skill] = 0.15; // baseline
-      } else {
-        const completedCount = skillNodes.filter(node => node.status === 'completed' || node.status === 'skipped').length;
-        proficiencies[skill] = 0.15 + (completedCount / skillNodes.length) * 0.85; // Map to [0.15, 1.0] range for radar radius
-      }
-    });
+      const completedCount = skillNodes.filter(node => node.status === 'completed' || node.status === 'skipped').length;
+      const pct = skillNodes.length > 0 ? Math.round((completedCount / skillNodes.length) * 100) : 0;
 
-    const skills = Object.keys(proficiencies);
-    const N = skills.length;
-
-    // Dimensions
-    const width = 360;
-    const height = 300;
-    const cx = width / 2;
-    const cy = height / 2;
-    const r = 90; // maximum radar chart radius
-
-    // Create SVG elements
-    let svgContent = `<svg width="100%" height="100%" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" style="max-width: ${width}px; max-height: ${height}px;">`;
-    
-    // Define Grid Circles (concentric circles instead of polygon for premium look)
-    const gridLevels = [0.3, 0.6, 1.0];
-    gridLevels.forEach(level => {
-      const radius = r * level;
-      svgContent += `
-        <circle cx="${cx}" cy="${cy}" r="${radius}" 
-          fill="none" 
-          stroke="rgba(255, 255, 255, 0.05)" 
-          stroke-width="1" />
+      return `
+        <div class="db-skill-bar-row">
+          <div class="db-skill-bar-top">
+            <span class="db-skill-bar-name">${escapeHtml(skill)}</span>
+            <span class="db-skill-bar-pct">${pct}% (${completedCount}/${skillNodes.length} modules)</span>
+          </div>
+          <div class="ds-progress">
+            <div class="ds-progress-bar" style="width: ${pct}%; ${pct === 100 ? 'background: var(--ds-success);' : ''}"></div>
+          </div>
+        </div>
       `;
-    });
+    }).join('');
 
-    // Compute coordinate points for each axis and values
-    const points = [];
-    const axesLines = [];
-    const labels = [];
-
-    skills.forEach((skill, i) => {
-      const angle = (i * 2 * Math.PI) / N - Math.PI / 2;
-      
-      // Outer axis end point
-      const xOuter = cx + r * Math.cos(angle);
-      const yOuter = cy + r * Math.sin(angle);
-      axesLines.push(`<line x1="${cx}" y1="${cy}" x2="${xOuter}" y2="${yOuter}" stroke="rgba(255,255,255,0.06)" stroke-width="1" />`);
-
-      // Proficiency Value point
-      const val = proficiencies[skill];
-      const xVal = cx + (r * val) * Math.cos(angle);
-      const yVal = cy + (r * val) * Math.sin(angle);
-      points.push({ x: xVal, y: yVal });
-
-      // Label positioning
-      const labelDistance = r + 24;
-      const xLabel = cx + labelDistance * Math.cos(angle);
-      const yLabel = cy + labelDistance * Math.sin(angle);
-      
-      // Adjust text anchors based on angle position
-      let textAnchor = 'middle';
-      if (Math.cos(angle) > 0.1) textAnchor = 'start';
-      else if (Math.cos(angle) < -0.1) textAnchor = 'end';
-
-      let dy = '0.35em';
-      if (Math.sin(angle) > 0.8) dy = '0.85em';
-      else if (Math.sin(angle) < -0.8) dy = '-0.3em';
-
-      const displayProficiency = Math.round((val - 0.15) / 0.85 * 100);
-
-      labels.push(`
-        <text x="${xLabel}" y="${yLabel}" 
-          fill="var(--text-muted)" 
-          font-size="10" 
-          font-weight="500" 
-          text-anchor="${textAnchor}" 
-          dy="${dy}"
-          style="font-family: var(--font-body);">
-          ${skill}
-        </text>
-        <text x="${xLabel}" y="${yLabel + 11}" 
-          fill="var(--secondary)" 
-          font-size="8" 
-          font-weight="600" 
-          text-anchor="${textAnchor}" 
-          dy="${dy}"
-          style="font-family: var(--font-body); opacity: 0.85;">
-          ${displayProficiency}%
-        </text>
-      `);
-    });
-
-    // Draw axes lines
-    svgContent += axesLines.join('');
-
-    // Generate Path data for dynamic polygon shape
-    const pathData = points.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ') + ' Z';
-    
-    // Draw polygon fill and stroke
-    svgContent += `
-      <defs>
-        <linearGradient id="radar-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="var(--secondary)" stop-opacity="0.3" />
-          <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.1" />
-        </linearGradient>
-      </defs>
-      
-      <!-- Skill Polygon -->
-      <path d="${pathData}" 
-        fill="url(#radar-gradient)" 
-        stroke="var(--secondary)" 
-        stroke-width="2" 
-        style="filter: drop-shadow(0 0 4px var(--secondary-glow)); transition: all 0.5s ease;" />
-    `;
-
-    // Draw vertex points
-    points.forEach(p => {
-      svgContent += `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="var(--secondary)" stroke="#fff" stroke-width="1.5" />`;
-    });
-
-    // Draw labels
-    svgContent += labels.join('');
-
-    svgContent += '</svg>';
-
-    this.skillsChartContainer.innerHTML = svgContent;
+    this.skillsChartContainer.innerHTML = `<div class="db-skill-bars">${rowsHtml}</div>`;
   }
 }
 export default DashboardComponent;

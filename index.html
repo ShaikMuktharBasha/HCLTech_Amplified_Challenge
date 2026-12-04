@@ -793,108 +793,138 @@
 
         <!-- DASHBOARD VIEW -->
         <section class="view-panel active" id="dashboard-panel">
-          <!-- Overview Cards -->
-          <div class="metrics-grid">
-            <div class="metric-card glass-panel animate-fade-in">
-              <div class="metric-icon primary">
-                <i data-lucide="trending-up"></i>
-              </div>
-              <div class="metric-info">
-                <h3>Overall Progress</h3>
-                <div class="metric-value-row">
-                  <span class="value" id="dashboard-progress-pct">0%</span>
-                  <span class="sub" id="dashboard-progress-ratio">0/0 Tasks</span>
+          <div class="db-root">
+            <!-- Personalized Welcome & Continue Banner -->
+            <div class="db-hero">
+              <div class="db-hero-left">
+                <div class="db-hero-eyebrow">
+                  <span id="db-active-stage-badge">Active Learning Path</span>
                 </div>
-                <div class="progress-bar-container">
-                  <div class="progress-bar-fill" id="dashboard-progress-fill" style="width: 0%"></div>
+                <h2 class="db-hero-title" id="db-welcome-title">Welcome back</h2>
+                <p class="db-hero-sub" id="db-welcome-sub">Review your skill gaps, continue your current stage, and track measurable progress.</p>
+              </div>
+              <div class="db-hero-actions">
+                <button type="button" class="ds-btn ds-btn-secondary" id="db-btn-open-roadmap">
+                  <i data-lucide="milestone" style="width: 15px; height: 15px;"></i> View Roadmap
+                </button>
+                <button type="button" class="ds-btn ds-btn-primary" id="db-btn-continue-learning">
+                  <i data-lucide="play" style="width: 15px; height: 15px;"></i> Continue Learning
+                </button>
+              </div>
+            </div>
+
+            <!-- 4-Column KPI Strip -->
+            <div class="db-kpi-grid">
+              <div class="db-kpi-card">
+                <div class="db-kpi-top">
+                  <span>Overall Progress</span>
+                  <div class="db-kpi-icon"><i data-lucide="trending-up"></i></div>
+                </div>
+                <div class="db-kpi-val-row">
+                  <span class="db-kpi-val" id="dashboard-progress-pct">0%</span>
+                  <span class="db-kpi-sub" id="dashboard-progress-ratio">0/0 Tasks</span>
+                </div>
+                <div class="ds-progress">
+                  <div class="ds-progress-bar" id="dashboard-progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="db-kpi-card">
+                <div class="db-kpi-top">
+                  <span>Courses Completed</span>
+                  <div class="db-kpi-icon"><i data-lucide="graduation-cap"></i></div>
+                </div>
+                <div class="db-kpi-val-row">
+                  <span class="db-kpi-val" id="dashboard-completed-courses">0</span>
+                  <span class="db-kpi-sub">Resources finished</span>
+                </div>
+              </div>
+
+              <div class="db-kpi-card">
+                <div class="db-kpi-top">
+                  <span>Milestones Met</span>
+                  <div class="db-kpi-icon"><i data-lucide="award"></i></div>
+                </div>
+                <div class="db-kpi-val-row">
+                  <span class="db-kpi-val" id="dashboard-completed-milestones">0</span>
+                  <span class="db-kpi-sub" id="dashboard-total-milestones">/ 0 Total</span>
+                </div>
+              </div>
+
+              <div class="db-kpi-card">
+                <div class="db-kpi-top">
+                  <span>Learning Streak</span>
+                  <div class="db-kpi-icon"><i data-lucide="flame"></i></div>
+                </div>
+                <div class="db-kpi-val-row">
+                  <span class="db-kpi-val" id="dashboard-streak-days">0</span>
+                  <span class="db-kpi-sub">Active days</span>
                 </div>
               </div>
             </div>
 
-            <div class="metric-card glass-panel animate-fade-in" style="animation-delay: 0.1s;">
-              <div class="metric-icon secondary">
-                <i data-lucide="graduation-cap"></i>
-              </div>
-              <div class="metric-info">
-                <h3>Completed Courses</h3>
-                <div class="metric-value-row">
-                  <span class="value" id="dashboard-completed-courses">0</span>
-                  <span class="sub">Resources finished</span>
+            <!-- Main 2-Column Dashboard Grid -->
+            <div class="db-main-grid">
+              <!-- Left Column: Skill-Gap Matrix & Proficiency Bars -->
+              <div class="db-col">
+                <div class="db-card" id="dashboard-skillgap-card">
+                  <div class="db-card-head">
+                    <h2>Skill-Gap Matrix</h2>
+                    <span class="ds-badge ds-badge-accent">Diagnostic vs. Self-Assessed</span>
+                  </div>
+                  <div class="db-card-body" id="skills-gap-container">
+                    <p class="empty-list">Complete onboarding or select a path to analyze skill gaps.</p>
+                  </div>
                 </div>
-              </div>
-            </div>
 
-            <div class="metric-card glass-panel animate-fade-in" style="animation-delay: 0.2s;">
-              <div class="metric-icon warning">
-                <i data-lucide="award"></i>
-              </div>
-              <div class="metric-info">
-                <h3>Milestones Met</h3>
-                <div class="metric-value-row">
-                  <span class="value" id="dashboard-completed-milestones">0</span>
-                  <span class="sub" id="dashboard-total-milestones">/ 0 Total</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Main Dashboard Details Grid -->
-          <div class="dashboard-details-grid">
-            <!-- Left Column: Skill Matrix & Skill Gap -->
-            <div class="dashboard-left-column">
-              <!-- Skill Matrix -->
-              <div class="detail-card glass-panel animate-fade-in" style="animation-delay: 0.3s;">
-                <div class="card-header">
-                  <h2>Skill Matrix</h2>
-                  <span class="tag">Visualized Proficiency</span>
-                </div>
-                <div class="card-body skill-chart-wrapper">
-                  <!-- Custom SVG Chart Container -->
-                  <div class="svg-chart-container" id="skills-chart-container">
-                    <!-- JS will dynamically render a beautiful radar/bar chart here -->
-                    <div class="no-data-msg">
-                      <i data-lucide="activity"></i>
-                      <p>Select or generate a path to visualize your skill development</p>
+                <div class="db-card">
+                  <div class="db-card-head">
+                    <h2>Skill Proficiency Breakdown</h2>
+                    <span class="ds-badge">Roadmap Progress</span>
+                  </div>
+                  <div class="db-card-body">
+                    <div id="skills-chart-container">
+                      <p class="empty-list">Select or generate a path to visualize your skill development.</p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Skill-Gap Diagnostics -->
-              <div class="detail-card glass-panel animate-fade-in" style="animation-delay: 0.35s; margin-top: 20px;" id="dashboard-skillgap-card">
-                <div class="card-header">
-                  <h2>Skill-Gap Diagnostics</h2>
-                  <span class="tag" style="background: rgba(var(--warning-hsl), 0.15); color: var(--warning); border-color: rgba(var(--warning-hsl), 0.3);">AI Diagnostic</span>
-                </div>
-                <div class="card-body" id="skills-gap-container">
-                  <p class="empty-list">Complete onboarding or select a path to analyze skill gaps.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Column: Next Best Action & Core Milestones -->
-            <div class="dashboard-sidebar-grid">
-              <!-- Next Best Action -->
-              <div class="detail-card glass-panel action-card animate-fade-in" style="animation-delay: 0.4s;">
-                <div class="card-header">
-                  <h2>Next Recommended Action</h2>
-                  <i data-lucide="compass" class="glow-icon pulse"></i>
-                </div>
-                <div class="card-body">
-                  <div class="next-action-content" id="next-action-container">
+              <!-- Right Column: Next Recommended Action, Milestones & Aetheria -->
+              <div class="db-col">
+                <div class="db-card db-next-card">
+                  <div class="db-card-head">
+                    <h2>Next Recommended Action</h2>
+                    <span class="ds-badge ds-badge-accent">Up Next</span>
+                  </div>
+                  <div class="db-card-body" id="next-action-container">
                     <p class="empty-action">Describe your goals to the AI Coach to start your learning path.</p>
                   </div>
                 </div>
-              </div>
 
-              <!-- Upcoming Milestones -->
-              <div class="detail-card glass-panel animate-fade-in" style="animation-delay: 0.5s;">
-                <div class="card-header">
-                  <h2>Core Milestones</h2>
-                  <span class="milestone-counter" id="dashboard-milestone-counter">0/0</span>
+                <div class="db-card">
+                  <div class="db-card-head">
+                    <h2>Core Milestones</h2>
+                    <span class="ds-badge" id="dashboard-milestone-counter">0/0</span>
+                  </div>
+                  <div class="db-card-body">
+                    <div class="db-milestone-list" id="dashboard-milestones-list">
+                      <p class="empty-list">No roadmap active yet.</p>
+                    </div>
+                  </div>
                 </div>
-                <div class="card-body scrollable-y list-container" id="dashboard-milestones-list">
-                  <p class="empty-list">No roadmap active yet.</p>
+
+                <div class="db-card">
+                  <div class="db-card-head">
+                    <h2>Aetheria Mentor</h2>
+                    <span class="ds-badge ds-badge-success">Context-Aware</span>
+                  </div>
+                  <div class="db-card-body" style="display: flex; flex-direction: column; gap: 10px;">
+                    <p style="font-size: 0.83rem; color: var(--ds-text-secondary); line-height: 1.5;">Need help understanding your current module, generating practice exercises, or reviewing prerequisites?</p>
+                    <button type="button" class="ds-btn ds-btn-secondary ds-btn-sm" id="db-btn-ask-aetheria" style="align-self: flex-start;">
+                      <i data-lucide="bot" style="width: 14px; height: 14px;"></i> Open Aetheria AI
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
