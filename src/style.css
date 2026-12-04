@@ -90,15 +90,9 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-/* 3. Glowing Background Shapes */
+/* 3. Glowing Background Shapes (Disabled for clean SaaS UI) */
 .bg-glow {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  z-index: 0;
-  opacity: 0.45;
-  pointer-events: none;
-  transition: all 1s ease;
+  display: none !important;
 }
 
 .bg-glow-1 {

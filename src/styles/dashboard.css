@@ -158,6 +158,39 @@
   padding: 18px 20px;
 }
 
+/* Clean Skill-Gap Matrix Table */
+.db-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.db-matrix-table th,
+.db-matrix-table td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--ds-border);
+  vertical-align: middle;
+}
+
+.db-matrix-table th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ds-text-muted);
+  background: var(--ds-bg-subtle);
+  white-space: nowrap;
+}
+
+.db-matrix-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.db-matrix-table .ds-badge {
+  white-space: nowrap;
+}
+
 /* Clean Skill Proficiency Bars */
 .db-skill-bars {
   display: flex;

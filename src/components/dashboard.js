@@ -151,7 +151,7 @@ export class DashboardComponent {
 
           this.skillsGapContainer.innerHTML = `
             <div style="overflow-x: auto;">
-              <table class="lp-matrix-table">
+              <table class="db-matrix-table">
                 <thead>
                   <tr>
                     <th>Skill</th>
