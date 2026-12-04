@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   let lastGoogleClientId = '';
+  let lastGoogleRenderKey = '';
 
   const initGoogleSignIn = (clientId, theme) => {
     const container = document.getElementById('google-btn-container');
@@ -62,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
           window.google.accounts.id.initialize({
             client_id: clientId,
+            use_fedcm_for_prompt: false,
             callback: async (response) => {
               try {
                 const payload = await apiRequest('/api/auth/google', {
@@ -82,21 +84,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Re-render button with proper theme/dimensions
-      container.innerHTML = '';
-      try {
-        window.google.accounts.id.renderButton(
-          container,
-          {
-            theme: theme === 'dark' ? 'filled_black' : 'outline',
-            size: 'large',
-            width: mockGoogleBtn.offsetWidth || 300,
-            text: 'signup_with'
-          }
-        );
-        window.google.accounts.id.prompt();
-      } catch (err) {
-        console.error('Failed to render Google button', err);
+      const renderKey = `${clientId}:${theme}`;
+      if (renderKey !== lastGoogleRenderKey) {
+        lastGoogleRenderKey = renderKey;
+        container.innerHTML = '';
+        try {
+          window.google.accounts.id.renderButton(
+            container,
+            {
+              theme: theme === 'dark' ? 'filled_black' : 'outline',
+              size: 'large',
+              width: mockGoogleBtn.offsetWidth || 300,
+              text: 'signup_with'
+            }
+          );
+        } catch (err) {
+          console.error('Failed to render Google button', err);
+        }
       }
     } else {
       mockGoogleBtn.classList.remove('hidden');
