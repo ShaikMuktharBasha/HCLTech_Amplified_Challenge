@@ -7,14 +7,24 @@ import {
   verifyPassword,
   getSessionExpiryIso,
   buildSessionCookie,
-  buildClearSessionCookie
+  buildClearSessionCookie,
+  signSessionToken
 } from '../utils/crypto.js';
 import { readJsonBody, sendJson, sendError, isValidEmail } from '../utils/http.js';
 import { getAuthenticatedUser } from '../middleware/auth.js';
 
 function createSessionForUser(db, userId) {
-  const rawToken = generateToken(32);
-  const tokenHash = sha256(rawToken);
+  const userRow = db.prepare('SELECT id, email, name, avatar_url, role FROM users WHERE id = ?').get(userId);
+  const signedToken = signSessionToken({
+    uid: userRow.id,
+    email: userRow.email,
+    name: userRow.name,
+    avatarUrl: userRow.avatar_url || null,
+    role: userRow.role || 'learner',
+    exp: Date.now() + 7 * 24 * 60 * 60 * 1000
+  });
+
+  const tokenHash = sha256(signedToken);
   const sessionId = generateId();
   const expiresAt = getSessionExpiryIso();
 
@@ -23,7 +33,7 @@ function createSessionForUser(db, userId) {
     VALUES (?, ?, ?, ?)
   `).run(sessionId, userId, tokenHash, expiresAt);
 
-  return rawToken;
+  return signedToken;
 }
 
 function getFullUserPayload(db, userId) {
