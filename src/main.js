@@ -71,6 +71,12 @@ document.addEventListener('DOMContentLoaded', () => {
                   body: { credential: response.credential }
                 });
                 store.hydrateFromServer(payload);
+                if (store.state.hasCompletedOnboarding && !store.state.roadmap) {
+                  try {
+                    const rm = await apiRequest('/api/roadmap');
+                    if (rm.roadmap) store.setRoadmap(payload.profile?.learningDomain || 'custom', rm.roadmap);
+                  } catch {}
+                }
                 const authOverlay = document.getElementById('auth-overlay');
                 if (authOverlay) authOverlay.classList.remove('active');
                 showToast(`Signed in as ${payload.user.name}`, 'success');
@@ -331,20 +337,50 @@ document.addEventListener('DOMContentLoaded', () => {
     authMode = mode;
     showAuthSubform('main');
     if (authOverlay) authOverlay.classList.add('active');
+    const pwInput = document.getElementById('auth-password');
+    if (pwInput) pwInput.type = 'password';
     if (mode === 'signup') {
       if (authTabSignup) authTabSignup.classList.add('active');
       if (authTabLogin) authTabLogin.classList.remove('active');
       if (signupNameGroup) signupNameGroup.classList.remove('hidden');
       if (signupConfirmGroup) signupConfirmGroup.classList.remove('hidden');
-      if (authSubmitBtn) authSubmitBtn.textContent = 'Create Account';
+      if (authSubmitBtn) authSubmitBtn.textContent = 'Create account';
     } else {
       if (authTabLogin) authTabLogin.classList.add('active');
       if (authTabSignup) authTabSignup.classList.remove('active');
       if (signupNameGroup) signupNameGroup.classList.add('hidden');
       if (signupConfirmGroup) signupConfirmGroup.classList.add('hidden');
-      if (authSubmitBtn) authSubmitBtn.textContent = 'Login';
+      if (authSubmitBtn) authSubmitBtn.textContent = 'Sign in';
     }
   };
+
+  // Password visibility toggle in auth modal
+  const authTogglePw = document.getElementById('auth-toggle-pw');
+  if (authTogglePw) {
+    authTogglePw.addEventListener('click', () => {
+      const pwInput = document.getElementById('auth-password');
+      if (!pwInput) return;
+      const isPass = pwInput.type === 'password';
+      pwInput.type = isPass ? 'text' : 'password';
+      const icon = authTogglePw.querySelector('i');
+      if (icon) {
+        icon.setAttribute('data-lucide', isPass ? 'eye-off' : 'eye');
+        lucide.createIcons();
+      }
+    });
+  }
+
+  // Sign out button inside onboarding topbar
+  const onboardingLogoutBtn = document.getElementById('onboarding-logout-btn');
+  if (onboardingLogoutBtn) {
+    onboardingLogoutBtn.addEventListener('click', async () => {
+      try {
+        await apiRequest('/api/auth/logout', { method: 'POST' });
+      } catch {}
+      store.logout();
+      showToast('Signed out.', 'info');
+    });
+  }
 
   const landing = new LandingComponent(openAuth);
 
@@ -399,7 +435,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         store.hydrateFromServer(payload);
-        if (payload.profile?.onboardingStep) {
+        if (store.state.hasCompletedOnboarding && !store.state.roadmap) {
+          try {
+            const rm = await apiRequest('/api/roadmap');
+            if (rm.roadmap) store.setRoadmap(payload.profile?.learningDomain || 'custom', rm.roadmap);
+          } catch {}
+        } else if (payload.profile?.onboardingStep && !store.state.hasCompletedOnboarding) {
           onboardingStep = payload.profile.onboardingStep;
           hydrateOnboardingInputs(payload.profile.onboardingDraft || {});
         }
@@ -762,12 +803,14 @@ Your personalized **${trackCopy.name}** roadmap is ready in the **Roadmap** tab.
     .then(async payload => {
       store.hydrateFromServer(payload);
       const effectiveCompleted = store.state.hasCompletedOnboarding;
-      if (payload.profile?.onboardingStep && !effectiveCompleted) {
-        onboardingStep = payload.profile.onboardingStep;
-        hydrateOnboardingInputs(payload.profile.onboardingDraft || {});
-        syncOnboardingStepView();
-        if (onboardingStep === 5) loadStep5DiagnosticQuestions();
-      } else if (effectiveCompleted) {
+      if (!effectiveCompleted) {
+        if (payload.profile?.onboardingStep) {
+          onboardingStep = payload.profile.onboardingStep;
+          hydrateOnboardingInputs(payload.profile.onboardingDraft || {});
+          syncOnboardingStepView();
+          if (onboardingStep === 5) loadStep5DiagnosticQuestions();
+        }
+      } else if (!store.state.roadmap) {
         try {
           const rm = await apiRequest('/api/roadmap');
           if (rm.roadmap) {

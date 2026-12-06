@@ -393,61 +393,77 @@
 
   <!-- AUTHENTICATION MODAL OVERLAY -->
   <div id="auth-overlay" class="lp-auth-overlay">
-    <div class="auth-card glass-panel">
-      <button type="button" class="modal-close auth-close-btn" id="auth-close-btn" aria-label="Close">&times;</button>
-      <div class="auth-tabs" id="auth-tabs-bar">
-        <button class="auth-tab active" id="auth-tab-btn-login">Login</button>
-        <button class="auth-tab" id="auth-tab-btn-signup">Sign Up</button>
+    <div class="auth-modal-card">
+      <div class="auth-modal-header">
+        <div class="auth-modal-brand">
+          <span class="auth-modal-brand-mark" aria-hidden="true">A</span>
+          <span>AetherPath</span>
+        </div>
+        <button type="button" class="auth-modal-close" id="auth-close-btn" aria-label="Close">&times;</button>
       </div>
+
+      <div class="auth-segmented" id="auth-tabs-bar">
+        <button type="button" class="auth-seg-tab active" id="auth-tab-btn-login">Sign in</button>
+        <button type="button" class="auth-seg-tab" id="auth-tab-btn-signup">Create account</button>
+      </div>
+
       <div class="auth-body">
-        <div id="auth-error-msg" class="hidden" style="padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.82rem; background: var(--ds-danger-subtle); color: var(--ds-danger); border: 1px solid rgba(239,68,68,0.3);"></div>
-        <div id="auth-success-msg" class="hidden" style="padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.82rem; background: var(--ds-success-subtle); color: var(--ds-success); border: 1px solid rgba(16,185,129,0.3);"></div>
+        <div id="auth-error-msg" class="auth-alert error hidden"></div>
+        <div id="auth-success-msg" class="auth-alert success hidden"></div>
 
         <form id="auth-form">
           <div class="form-group signup-only hidden" id="signup-name-group">
             <label for="auth-name">Full Name</label>
-            <input type="text" id="auth-name" placeholder="Alex Rivera">
+            <input type="text" id="auth-name" placeholder="Alex Rivera" autocomplete="name">
           </div>
           <div class="form-group">
             <label for="auth-email">Email Address</label>
-            <input type="email" id="auth-email" required placeholder="name@domain.com">
+            <input type="email" id="auth-email" required placeholder="name@domain.com" autocomplete="email">
           </div>
           <div class="form-group">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <label for="auth-password">Password</label>
-              <button type="button" id="auth-forgot-link" style="background: none; border: none; color: var(--ds-accent); font-size: 0.75rem; cursor: pointer;">Forgot password?</button>
+              <button type="button" id="auth-forgot-link" style="background: none; border: none; color: #1e40af; font-size: 0.75rem; font-weight: 500; cursor: pointer;">Forgot password?</button>
             </div>
-            <input type="password" id="auth-password" required placeholder="••••••••" minlength="8">
+            <div class="auth-input-wrap">
+              <input type="password" id="auth-password" required placeholder="••••••••" minlength="8" autocomplete="current-password" style="padding-right: 38px;">
+              <button type="button" class="auth-pw-toggle" id="auth-toggle-pw" aria-label="Toggle password visibility">
+                <i data-lucide="eye" style="width: 16px; height: 16px;"></i>
+              </button>
+            </div>
           </div>
           <div class="form-group signup-only hidden" id="signup-confirm-group">
             <label for="auth-confirm-password">Confirm Password</label>
-            <input type="password" id="auth-confirm-password" placeholder="••••••••" minlength="8">
+            <input type="password" id="auth-confirm-password" placeholder="••••••••" minlength="8" autocomplete="new-password">
           </div>
-          <button type="submit" class="btn btn-primary w-full" id="auth-submit-btn" style="margin-top: 10px;">Login</button>
+          <button type="submit" class="auth-submit-primary" id="auth-submit-btn" style="margin-top: 4px;">Sign in</button>
+
           <div class="auth-divider"><span>or</span></div>
-          <button type="button" class="btn btn-secondary w-full btn-with-icon" id="auth-google-btn">
-            <svg class="google-icon" viewBox="0 0 24 24" width="16" height="16" style="vertical-align: middle; margin-right: 4px;">
+
+          <button type="button" class="auth-btn-outline" id="auth-google-btn">
+            <svg class="google-icon" viewBox="0 0 24 24" width="16" height="16">
               <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114-3.555 0-6.437-2.882-6.437-6.437s2.882-6.437 6.437-6.437c1.54 0 2.946.549 4.045 1.457l3.073-3.073C19.167 2.127 15.93 1 12.24 1 6.033 1 1 6.033 1 12.24s5.033 11.24 11.24 11.24c5.898 0 10.87-4.24 10.87-11.24 0-.768-.068-1.505-.195-2.227H12.24z"/>
-            </svg> Continue with Google
+            </svg>
+            <span>Continue with Google</span>
           </button>
           <div id="google-btn-container" class="hidden" style="display: flex; justify-content: center; width: 100%;"></div>
         </form>
 
         <!-- Forgot Password Form -->
         <form id="auth-forgot-form" class="hidden">
-          <h3 style="font-size: 1rem; margin-bottom: 6px;">Reset your password</h3>
-          <p style="font-size: 0.82rem; color: var(--ds-text-secondary); margin-bottom: 14px;">Enter your email address to generate a password reset token.</p>
+          <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 6px; color: #111827;">Reset your password</h3>
+          <p style="font-size: 0.82rem; color: #4b5563; margin-bottom: 14px; line-height: 1.5;">Enter your email address to generate a password reset token.</p>
           <div class="form-group">
             <label for="forgot-email">Email Address</label>
             <input type="email" id="forgot-email" required placeholder="name@domain.com">
           </div>
-          <button type="submit" class="btn btn-primary w-full" style="margin-top: 10px;">Request Reset Token</button>
-          <button type="button" id="auth-back-to-login" class="btn btn-secondary w-full" style="margin-top: 8px;">Back to Login</button>
+          <button type="submit" class="auth-submit-primary" style="margin-top: 4px;">Request Reset Token</button>
+          <button type="button" id="auth-back-to-login" class="auth-btn-outline" style="margin-top: 8px;">Back to Sign in</button>
         </form>
 
         <!-- Reset Password Form -->
         <form id="auth-reset-form" class="hidden">
-          <h3 style="font-size: 1rem; margin-bottom: 6px;">Enter new password</h3>
+          <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: #111827;">Enter new password</h3>
           <div class="form-group">
             <label for="reset-token-input">Reset Token</label>
             <input type="text" id="reset-token-input" required placeholder="Paste reset token">
@@ -456,8 +472,8 @@
             <label for="reset-new-password">New Password (min 8 chars)</label>
             <input type="password" id="reset-new-password" required minlength="8" placeholder="••••••••">
           </div>
-          <button type="submit" class="btn btn-primary w-full" style="margin-top: 10px;">Update Password</button>
-          <button type="button" id="auth-reset-back-login" class="btn btn-secondary w-full" style="margin-top: 8px;">Back to Login</button>
+          <button type="submit" class="auth-submit-primary" style="margin-top: 4px;">Update Password</button>
+          <button type="button" id="auth-reset-back-login" class="auth-btn-outline" style="margin-top: 8px;">Back to Sign in</button>
         </form>
       </div>
     </div>
@@ -471,7 +487,10 @@
           <span class="ob-brand-mark" aria-hidden="true">A</span>
           <span>AetherPath — Learning Profile Setup</span>
         </div>
-        <span class="ds-badge" id="onboarding-save-status">Progress saved</span>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="ds-badge" id="onboarding-save-status">Progress saved</span>
+          <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" id="onboarding-logout-btn">Sign out</button>
+        </div>
       </div>
 
       <div class="ob-layout">

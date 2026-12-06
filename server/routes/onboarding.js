@@ -1,6 +1,6 @@
 import { getDb } from '../db/database.js';
 import { requireAuth } from '../middleware/auth.js';
-import { generateId } from '../utils/crypto.js';
+import { generateId, signSessionToken, buildSessionCookie } from '../utils/crypto.js';
 import { readJsonBody, sendJson, sendError } from '../utils/http.js';
 
 const DIAGNOSTIC_BANK = {
@@ -414,6 +414,19 @@ export async function handleOnboardingRoutes(req, res, pathname) {
       user.id
     );
 
+    const signedToken = signSessionToken({
+      uid: user.id,
+      email: user.email,
+      name: user.name,
+      avatarUrl: user.avatarUrl || null,
+      role: user.role || 'learner',
+      onboardingCompleted: true,
+      learningDomain: draft.learningDomain || bankKey,
+      targetCareer: draft.targetCareer || 'Full Stack Developer',
+      experienceLevel: determinedLevel,
+      exp: Date.now() + 7 * 24 * 60 * 60 * 1000
+    });
+
     return sendJson(res, 200, {
       ok: true,
       assessment: {
@@ -424,6 +437,8 @@ export async function handleOnboardingRoutes(req, res, pathname) {
         strengths,
         weaknesses
       }
+    }, {
+      'Set-Cookie': buildSessionCookie(signedToken)
     });
   }
 

@@ -79,6 +79,16 @@ class StateStore {
   saveToStorage() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+      if (this.state.isLoggedIn && this.state.userSession?.email && this.state.hasCompletedOnboarding) {
+        const cacheKey = `aetherpath_user_cache_${this.state.userSession.email.toLowerCase()}`;
+        localStorage.setItem(cacheKey, JSON.stringify({
+          hasCompletedOnboarding: true,
+          profile: this.state.profile,
+          activeTrackId: this.state.activeTrackId,
+          roadmap: this.state.roadmap,
+          skillGap: this.state.skillGap
+        }));
+      }
     } catch (e) {
       console.error('Failed to save state to localStorage', e);
     }
@@ -125,21 +135,35 @@ class StateStore {
       this.state.profile.avatarUrl = payload.user.avatarUrl;
     }
     if (payload.profile) {
-      // Preserve completed onboarding if a fresh serverless /tmp container was hit for the same user
+      // Check per-email cache if server /tmp container doesn't have onboardingCompleted yet
+      let cachedUser = null;
+      try {
+        const rawCache = localStorage.getItem(`aetherpath_user_cache_${payload.user.email.toLowerCase()}`);
+        if (rawCache) cachedUser = JSON.parse(rawCache);
+      } catch {}
+
       if (payload.profile.onboardingCompleted) {
         this.state.hasCompletedOnboarding = true;
+      } else if (cachedUser?.hasCompletedOnboarding) {
+        this.state.hasCompletedOnboarding = true;
+        if (!this.state.roadmap && cachedUser.roadmap) {
+          this.state.roadmap = cachedUser.roadmap;
+          this.state.activeTrackId = cachedUser.activeTrackId || 'custom';
+          this.state.skillGap = cachedUser.skillGap || null;
+        }
       } else if (!sameUser) {
         this.state.hasCompletedOnboarding = false;
       }
       this.state.profile = {
         ...this.state.profile,
-        level: (payload.profile.onboardingCompleted ? payload.profile.experienceLevel : null) || this.state.profile.level,
-        commitment: (payload.profile.onboardingCompleted ? payload.profile.weeklyHours : null) || this.state.profile.commitment,
-        style: (payload.profile.onboardingCompleted ? payload.profile.learningStyle : null) || this.state.profile.style,
-        interests: payload.profile.interests?.length ? payload.profile.interests : this.state.profile.interests,
-        history: (payload.profile.existingSkills || []).join(', ') || this.state.profile.history,
-        targetCareer: payload.profile.targetCareer || this.state.profile.targetCareer || '',
-        learningDomain: payload.profile.learningDomain || this.state.profile.learningDomain || '',
+        ...(cachedUser?.profile || {}),
+        level: (payload.profile.onboardingCompleted ? payload.profile.experienceLevel : null) || cachedUser?.profile?.level || this.state.profile.level,
+        commitment: (payload.profile.onboardingCompleted ? payload.profile.weeklyHours : null) || cachedUser?.profile?.commitment || this.state.profile.commitment,
+        style: (payload.profile.onboardingCompleted ? payload.profile.learningStyle : null) || cachedUser?.profile?.style || this.state.profile.style,
+        interests: payload.profile.interests?.length ? payload.profile.interests : (cachedUser?.profile?.interests || this.state.profile.interests),
+        history: (payload.profile.existingSkills || []).join(', ') || cachedUser?.profile?.history || this.state.profile.history,
+        targetCareer: payload.profile.targetCareer || cachedUser?.profile?.targetCareer || this.state.profile.targetCareer || '',
+        learningDomain: payload.profile.learningDomain || cachedUser?.profile?.learningDomain || this.state.profile.learningDomain || '',
         onboardingStep: payload.profile.onboardingStep || 1,
         onboardingDraft: payload.profile.onboardingDraft || {}
       };

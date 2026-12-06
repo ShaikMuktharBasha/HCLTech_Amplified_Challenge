@@ -18,8 +18,26 @@ export function getAuthenticatedUser(req) {
         INSERT OR IGNORE INTO users (id, email, name, avatar_url, role)
         VALUES (?, ?, ?, ?, ?)
       `).run(verified.uid, verified.email, verified.name, verified.avatarUrl || null, verified.role || 'learner');
-      db.prepare('INSERT OR IGNORE INTO learner_profiles (user_id) VALUES (?)').run(verified.uid);
+      db.prepare(`
+        INSERT OR IGNORE INTO learner_profiles (user_id, onboarding_completed, learning_domain, target_career, experience_level)
+        VALUES (?, ?, ?, ?, ?)
+      `).run(
+        verified.uid,
+        verified.onboardingCompleted ? 1 : 0,
+        verified.learningDomain || '',
+        verified.targetCareer || '',
+        verified.experienceLevel || 'Beginner'
+      );
       userRow = db.prepare('SELECT id, email, name, avatar_url, role FROM users WHERE id = ?').get(verified.uid);
+    } else if (verified.onboardingCompleted) {
+      db.prepare(`
+        UPDATE learner_profiles
+        SET onboarding_completed = 1,
+            learning_domain = COALESCE(NULLIF(learning_domain, ''), ?),
+            target_career = COALESCE(NULLIF(target_career, ''), ?),
+            experience_level = COALESCE(NULLIF(experience_level, ''), ?)
+        WHERE user_id = ?
+      `).run(verified.learningDomain || '', verified.targetCareer || '', verified.experienceLevel || 'Beginner', verified.uid);
     }
     if (!userRow) return null;
 
