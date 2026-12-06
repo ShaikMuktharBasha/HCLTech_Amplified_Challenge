@@ -32,7 +32,8 @@ const defaultState = {
     groqModel: 'llama-3.3-70b-versatile',
     googleClientId: '289632449735-segq0ho4fah42nrqgp57lbgddin5v1qg.apps.googleusercontent.com'
   },
-  theme: 'dark'
+  theme: 'light',
+  themeVersion: 2
 };
 
 class StateStore {
@@ -61,6 +62,11 @@ class StateStore {
         // Upgrade legacy default 'mock' to 'groq' for AI Coach
         if (parsed.settings && (!parsed.settings.engine || parsed.settings.engine === 'mock')) {
           parsed.settings.engine = 'groq';
+        }
+        // One-time migration to Warm Parchment default theme
+        if ((parsed.themeVersion || 1) < 2) {
+          parsed.theme = 'light';
+          parsed.themeVersion = 2;
         }
         // Ensure structure compatibility
         return { 
