@@ -3,6 +3,7 @@
    ========================================== */
 
 .app-layout {
+  grid-template-columns: 206px 1fr;
   background: var(--ds-bg);
   color: var(--ds-text);
   overflow: hidden;
@@ -12,8 +13,8 @@
   background: var(--ds-bg-subtle);
   border-right: 1px solid var(--ds-border);
   backdrop-filter: none;
-  padding: 20px 14px;
-  gap: 12px;
+  padding: 16px 10px;
+  gap: 8px;
 }
 
 [data-theme="light"] .sidebar {
@@ -21,8 +22,9 @@
 }
 
 .sidebar .brand {
-  margin-bottom: 16px;
-  padding: 4px 8px;
+  margin-bottom: 8px;
+  padding: 2px 6px;
+  gap: 9px;
 }
 
 .sidebar .brand-name {
@@ -31,16 +33,18 @@
   color: var(--ds-text);
   font-family: var(--ds-font-display);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
 }
 
 .nav-section-label {
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-size: 0.62rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--ds-text-muted);
-  padding: 10px 12px 4px;
+  padding: 8px 10px 2px;
+  opacity: 0.85;
 }
 
 .nav-menu {
@@ -49,17 +53,21 @@
 }
 
 .nav-item {
-  padding: 9px 12px;
-  border-radius: var(--radius-md);
-  font-size: 0.875rem;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  gap: 9px;
   color: var(--ds-text-secondary);
   border-left: none;
 }
 
 .nav-item i {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
+  opacity: 0.85;
 }
 
 .nav-item:hover {
@@ -71,8 +79,12 @@
   background: var(--ds-accent-subtle);
   color: var(--ds-accent);
   border-left: none;
-  box-shadow: none;
+  box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.16);
   font-weight: 600;
+}
+
+.nav-item.active i {
+  opacity: 1;
 }
 
 [data-theme="light"] .nav-item.active {
@@ -92,22 +104,22 @@
 .user-badge-container {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px;
+  gap: 8px;
+  padding: 7px 8px;
   border-radius: var(--radius-md);
   border: 1px solid var(--ds-border);
   background: var(--ds-surface);
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .user-avatar {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: var(--ds-accent-subtle);
   color: var(--ds-accent);
-  font-weight: 600;
-  font-size: 0.8rem;
+  font-weight: 700;
+  font-size: 0.7rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -120,7 +132,7 @@
 }
 
 .user-name {
-  font-size: 0.84rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--ds-text);
   white-space: nowrap;
@@ -129,7 +141,7 @@
 }
 
 .user-level {
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   color: var(--ds-text-muted);
 }
 
