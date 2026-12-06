@@ -723,6 +723,18 @@ Your personalized **${trackCopy.name}** roadmap is ready in the **Roadmap** tab.
   const sidebarEl = document.getElementById('workspace-sidebar');
   const sidebarBackdrop = document.getElementById('sidebar-backdrop');
   const mobileMenuBtn = document.getElementById('workspace-mobile-menu-btn');
+  const collapseBtn = document.getElementById('sidebar-collapse-btn');
+  const appLayoutEl = document.getElementById('app-container');
+
+  if (appLayoutEl && localStorage.getItem('aetherpath_sidebar_collapsed') === '1') {
+    appLayoutEl.classList.add('sidebar-collapsed');
+  }
+  if (collapseBtn && appLayoutEl) {
+    collapseBtn.addEventListener('click', () => {
+      const collapsed = appLayoutEl.classList.toggle('sidebar-collapsed');
+      try { localStorage.setItem('aetherpath_sidebar_collapsed', collapsed ? '1' : '0'); } catch {}
+    });
+  }
 
   const closeMobileSidebar = () => {
     if (sidebarEl) sidebarEl.classList.remove('mobile-open');
