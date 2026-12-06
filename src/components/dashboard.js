@@ -41,6 +41,12 @@ export class DashboardComponent {
   initStaticActions() {
     document.getElementById('db-btn-open-roadmap')?.addEventListener('click', () => store.setTab('roadmap'));
     document.getElementById('db-btn-ask-aetheria')?.addEventListener('click', () => store.setTab('chat'));
+    document.querySelectorAll('.db-page-link-card[data-goto-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-goto-tab');
+        if (target) store.setTab(target);
+      });
+    });
     document.getElementById('db-btn-continue-learning')?.addEventListener('click', () => {
       const state = store.loadFromStorage();
       const firstUnlocked = state.roadmap?.phases?.flatMap(p => p.nodes).find(n => n.status === 'unlocked');

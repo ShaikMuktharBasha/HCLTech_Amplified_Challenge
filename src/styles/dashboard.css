@@ -321,3 +321,67 @@
     padding: 18px;
   }
 }
+
+
+/* Dedicated Page Launchpad Cards on Dashboard */
+.db-pages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.db-page-link-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-bg-subtle);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+}
+
+.db-page-link-card:hover {
+  border-color: var(--ds-accent);
+  background: var(--ds-accent-subtle);
+  transform: translateY(-1px);
+}
+
+.db-page-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  color: var(--ds-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.db-page-icon i {
+  width: 16px;
+  height: 16px;
+}
+
+.db-page-link-card strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ds-text);
+}
+
+.db-page-link-card span {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--ds-text-muted);
+}
+
+@media (max-width: 640px) {
+  .db-pages-grid {
+    grid-template-columns: 1fr;
+  }
+}

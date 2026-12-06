@@ -19,9 +19,10 @@ import { showToast } from './utils/toast.js';
 import { apiRequest } from './services/api.js';
 
 const TAB_META = {
-  dashboard: { title: 'Dashboard', subtitle: 'Track your learning journey and next actions' },
+  dashboard: { title: 'Dashboard', subtitle: 'Your learning overview and quick launchpad' },
   roadmap: { title: 'Roadmap Explorer', subtitle: 'Inspect sequencing, prerequisites, and resource details' },
-  workspace: { title: 'Learning Workspace', subtitle: 'Study lessons, take notes, complete quizzes, and submit projects' },
+  workspace: { title: 'Courses & Labs', subtitle: 'Step-by-step lessons, live code sandboxes, quizzes, and projects' },
+  skills: { title: 'Skills & Milestones', subtitle: 'Analyze skill gaps, proficiency breakdown, and core milestones' },
   resources: { title: 'Resource Catalog', subtitle: 'Discover verified open-source courses and official documentation' },
   chat: { title: 'Aetheria AI Coach', subtitle: 'Converse with Aetheria to outline, explain, and adapt goals' },
   analytics: { title: 'Learning Analytics', subtitle: 'Monitor study streaks, weekly targets, and skill progression' },

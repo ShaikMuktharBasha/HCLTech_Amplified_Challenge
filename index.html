@@ -769,6 +769,10 @@
           <span class="nav-icon-chip"><i data-lucide="book-open"></i></span>
           <span class="nav-label">Courses</span>
         </button>
+        <button class="nav-item" data-tab="skills" id="btn-tab-skills" title="Skills">
+          <span class="nav-icon-chip"><i data-lucide="target"></i></span>
+          <span class="nav-label">Skills</span>
+        </button>
         <button class="nav-item" data-tab="resources" id="btn-tab-resources" title="Resources">
           <span class="nav-icon-chip"><i data-lucide="library"></i></span>
           <span class="nav-label">Resources</span>
@@ -923,9 +927,82 @@
               </div>
             </div>
 
-            <!-- Main 2-Column Dashboard Grid -->
+            <!-- Focused Dashboard Hub: Next Action + Dedicated Page Shortcuts -->
             <div class="db-main-grid">
-              <!-- Left Column: Skill-Gap Matrix & Proficiency Bars -->
+              <div class="db-col">
+                <div class="db-card db-next-card">
+                  <div class="db-card-head">
+                    <h2>Next Recommended Action</h2>
+                    <span class="ds-badge ds-badge-accent">Up Next</span>
+                  </div>
+                  <div class="db-card-body" id="next-action-container">
+                    <p class="empty-action">Describe your goals to the AI Coach to start your learning path.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="db-col">
+                <div class="db-card">
+                  <div class="db-card-head">
+                    <h2>Explore Dedicated Pages</h2>
+                    <span class="ds-badge">Quick Jump</span>
+                  </div>
+                  <div class="db-card-body">
+                    <div class="db-pages-grid">
+                      <button type="button" class="db-page-link-card" data-goto-tab="workspace">
+                        <span class="db-page-icon"><i data-lucide="book-open"></i></span>
+                        <div>
+                          <strong>Courses &amp; Labs</strong>
+                          <span>Step-by-step lessons &amp; live sandbox</span>
+                        </div>
+                      </button>
+                      <button type="button" class="db-page-link-card" data-goto-tab="roadmap">
+                        <span class="db-page-icon"><i data-lucide="milestone"></i></span>
+                        <div>
+                          <strong>Roadmap</strong>
+                          <span>Stages, prerequisites &amp; timeline</span>
+                        </div>
+                      </button>
+                      <button type="button" class="db-page-link-card" data-goto-tab="skills">
+                        <span class="db-page-icon"><i data-lucide="target"></i></span>
+                        <div>
+                          <strong>Skills &amp; Milestones</strong>
+                          <span>Skill-gap matrix &amp; proficiency</span>
+                        </div>
+                      </button>
+                      <button type="button" class="db-page-link-card" data-goto-tab="chat">
+                        <span class="db-page-icon"><i data-lucide="bot"></i></span>
+                        <div>
+                          <strong>AI Tutor</strong>
+                          <span>Context-aware Aetheria mentor</span>
+                        </div>
+                      </button>
+                      <button type="button" class="db-page-link-card" data-goto-tab="resources">
+                        <span class="db-page-icon"><i data-lucide="library"></i></span>
+                        <div>
+                          <strong>Resources</strong>
+                          <span>Verified docs &amp; reference catalog</span>
+                        </div>
+                      </button>
+                      <button type="button" class="db-page-link-card" data-goto-tab="analytics">
+                        <span class="db-page-icon"><i data-lucide="bar-chart-3"></i></span>
+                        <div>
+                          <strong>Analytics</strong>
+                          <span>14-day streaks &amp; achievements</span>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DEDICATED SKILLS & MILESTONES VIEW -->
+        <section class="view-panel" id="skills-panel">
+          <div class="db-root">
+            <div class="db-main-grid">
               <div class="db-col">
                 <div class="db-card" id="dashboard-skillgap-card">
                   <div class="db-card-head">
@@ -950,18 +1027,7 @@
                 </div>
               </div>
 
-              <!-- Right Column: Next Recommended Action, Milestones & Aetheria -->
               <div class="db-col">
-                <div class="db-card db-next-card">
-                  <div class="db-card-head">
-                    <h2>Next Recommended Action</h2>
-                    <span class="ds-badge ds-badge-accent">Up Next</span>
-                  </div>
-                  <div class="db-card-body" id="next-action-container">
-                    <p class="empty-action">Describe your goals to the AI Coach to start your learning path.</p>
-                  </div>
-                </div>
-
                 <div class="db-card">
                   <div class="db-card-head">
                     <h2>Core Milestones</h2>
@@ -971,19 +1037,6 @@
                     <div class="db-milestone-list" id="dashboard-milestones-list">
                       <p class="empty-list">No roadmap active yet.</p>
                     </div>
-                  </div>
-                </div>
-
-                <div class="db-card">
-                  <div class="db-card-head">
-                    <h2>Aetheria Mentor</h2>
-                    <span class="ds-badge ds-badge-success">Context-Aware</span>
-                  </div>
-                  <div class="db-card-body" style="display: flex; flex-direction: column; gap: 10px;">
-                    <p style="font-size: 0.83rem; color: var(--ds-text-secondary); line-height: 1.5;">Need help understanding your current module, generating practice exercises, or reviewing prerequisites?</p>
-                    <button type="button" class="ds-btn ds-btn-secondary ds-btn-sm" id="db-btn-ask-aetheria" style="align-self: flex-start;">
-                      <i data-lucide="bot" style="width: 14px; height: 14px;"></i> Open Aetheria AI
-                    </button>
                   </div>
                 </div>
               </div>
