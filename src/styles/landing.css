@@ -4,21 +4,21 @@
    ========================================== */
 
 .lp-root {
-  --lp-bg: #ffffff;
-  --lp-bg-warm: #fafaf9;
-  --lp-surface: #ffffff;
-  --lp-surface-subtle: #f4f4f5;
-  --lp-ink: #111827;
-  --lp-ink-secondary: #4b5563;
-  --lp-ink-muted: #6b7280;
-  --lp-border: #e5e7eb;
-  --lp-border-strong: #d1d5db;
+  --lp-bg: #eef2f6;
+  --lp-bg-warm: #e4eaf1;
+  --lp-surface: #f8fafc;
+  --lp-surface-subtle: #e2e8f0;
+  --lp-ink: #0f172a;
+  --lp-ink-secondary: #334155;
+  --lp-ink-muted: #64748b;
+  --lp-border: #cbd5e1;
+  --lp-border-strong: #94a3b8;
   --lp-accent: #1e40af;
   --lp-accent-hover: #1e3a8a;
-  --lp-accent-tint: #eff6ff;
-  --lp-accent-border: #bfdbfe;
+  --lp-accent-tint: #dbeafe;
+  --lp-accent-border: #93c5fd;
   --lp-success: #047857;
-  --lp-success-tint: #ecfdf5;
+  --lp-success-tint: #d1fae5;
   --lp-shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
   --lp-shadow-md: 0 8px 24px -4px rgba(17, 24, 39, 0.06), 0 2px 6px -1px rgba(17, 24, 39, 0.03);
   --lp-radius-sm: 6px;
@@ -108,7 +108,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(238, 242, 246, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--lp-border);
