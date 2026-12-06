@@ -931,3 +931,349 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================
+   STEP-BY-STEP COURSE JOURNEY & ORIENTATION
+   ========================================== */
+
+.ws-journey-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(135deg, var(--ds-surface-elevated) 0%, var(--ds-surface) 100%);
+}
+
+.ws-journey-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ws-where-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 360px;
+}
+
+.ws-where-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-accent);
+}
+
+.ws-here-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ds-accent);
+  box-shadow: 0 0 8px rgba(15, 118, 110, 0.55);
+}
+
+.ws-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: var(--ds-text-secondary);
+}
+
+.ws-breadcrumb strong {
+  color: var(--ds-text);
+}
+
+.ws-looking-for {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ws-looking-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ds-text-muted);
+}
+
+.ws-journey-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ws-overall-progress {
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ws-step-map-panel {
+  border-top: 1px solid var(--ds-border);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ws-step-map-panel.hidden {
+  display: none;
+}
+
+.ws-step-finder-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ws-search-wrap {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-bg-subtle);
+  color: var(--ds-text-muted);
+}
+
+.ws-search-wrap:focus-within {
+  border-color: var(--ds-accent);
+}
+
+.ws-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ds-text);
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.ws-filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ws-filter-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-bg-subtle);
+  color: var(--ds-text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ws-filter-pill:hover {
+  border-color: var(--ds-accent);
+  color: var(--ds-text);
+}
+
+.ws-filter-pill.active {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+  color: #f5f2eb;
+}
+
+.ws-stages-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ws-stage-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ws-stage-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ds-text);
+}
+
+.ws-stage-obj {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--ds-text-muted);
+}
+
+.ws-steps-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.ws-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-bg-subtle);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ws-step-card:hover:not(.locked) {
+  border-color: var(--ds-accent);
+  transform: translateY(-1px);
+}
+
+.ws-step-card.current {
+  background: var(--ds-accent-subtle);
+  border-color: var(--ds-accent);
+  box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.2);
+}
+
+.ws-step-card.locked {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ws-step-num-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  color: var(--ds-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ws-step-card.current .ws-step-num-badge {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+  color: #f5f2eb;
+}
+
+.ws-step-card.done .ws-step-num-badge {
+  background: var(--ds-success);
+  border-color: var(--ds-success);
+  color: #f5f2eb;
+}
+
+.ws-step-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ws-step-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ws-step-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ds-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-step-status-pill {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--ds-surface);
+  color: var(--ds-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ws-step-card.current .ws-step-status-pill {
+  background: var(--ds-accent);
+  color: #f5f2eb;
+}
+
+.ws-step-card.done .ws-step-status-pill {
+  background: var(--ds-success-subtle);
+  color: var(--ds-success);
+}
+
+.ws-step-meta {
+  font-size: 0.71rem;
+  color: var(--ds-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-no-match {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--ds-bg-subtle);
+  border: 1px dashed var(--ds-border);
+  font-size: 0.82rem;
+  color: var(--ds-text-muted);
+  text-align: center;
+}
+
+.ws-guided-flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+  font-size: 0.74rem;
+}
+
+.ws-flow-step {
+  font-weight: 600;
+  color: var(--ds-text-muted);
+}
+
+.ws-flow-step.active {
+  color: var(--ds-accent);
+}
+
+.ws-flow-step.done {
+  color: var(--ds-success);
+}
+
+.ws-flow-sep {
+  color: var(--ds-border-strong);
+}

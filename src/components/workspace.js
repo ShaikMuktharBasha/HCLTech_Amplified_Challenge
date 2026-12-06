@@ -46,6 +46,9 @@ export class WorkspaceComponent {
     this.sandboxCodeByKey = {};
     this.miniCheckFeedback = {};
     this.quizFeedback = null;
+    this.stepSearchQuery = '';
+    this.stepFilter = 'all';
+    this.pathExpanded = true;
   }
 
   getOrderedModules(roadmap) {
@@ -151,24 +154,139 @@ export class WorkspaceComponent {
     const subs = this.moduleExtras.submissions || [];
     const miniCheckState = this.miniCheckFeedback[sandboxKey];
 
+    const completedModulesCount = modules.filter(m => m.status === 'completed').length;
+    const overallPct = modules.length > 0 ? Math.round((completedModulesCount / modules.length) * 100) : 0;
+    const phases = state.roadmap?.phases || [];
+    const currentStageIdx = Math.max(0, phases.findIndex(p => (p.nodes || []).some(n => n.id === activeMod.id)));
+    const activeSkills = activeMod.skills || [];
+
+    const renderStagesMapHtml = () => {
+      const q = (this.stepSearchQuery || '').trim().toLowerCase();
+      let stepCounter = 0;
+      const stageBlocks = phases.map((phase, pIdx) => {
+        const nodes = phase.nodes || [];
+        const stepCards = nodes.map(node => {
+          stepCounter += 1;
+          const stepNum = stepCounter;
+          const isCurrent = node.id === activeMod.id;
+          const isDone = node.status === 'completed';
+          const isLocked = node.status === 'locked';
+
+          if (this.stepFilter === 'available' && isLocked) return '';
+          if (this.stepFilter === 'completed' && !isDone) return '';
+          if (q) {
+            const hay = `${node.name} ${node.description || ''} ${(node.skills || []).join(' ')} ${phase.name}`.toLowerCase();
+            if (!hay.includes(q)) return '';
+          }
+
+          const statusLabel = isCurrent
+            ? 'YOU ARE HERE'
+            : isDone
+            ? 'Done'
+            : isLocked
+            ? `Locked · Finish Step ${Math.max(1, stepNum - 1)}`
+            : 'Ready';
+
+          return `
+            <button type="button"
+              class="ws-step-card ${isCurrent ? 'current' : ''} ${isDone ? 'done' : ''} ${isLocked ? 'locked' : 'unlocked'}"
+              data-step-id="${escapeHtml(node.id)}"
+              data-step-num="${stepNum}"
+              data-step-locked="${isLocked ? '1' : '0'}">
+              <div class="ws-step-num-badge">${isDone ? '✓' : isLocked ? '<i data-lucide="lock" style="width:12px;height:12px;"></i>' : stepNum}</div>
+              <div class="ws-step-body">
+                <div class="ws-step-title-row">
+                  <span class="ws-step-title">${escapeHtml(node.name)}</span>
+                  <span class="ws-step-status-pill">${escapeHtml(statusLabel)}</span>
+                </div>
+                <div class="ws-step-meta">${escapeHtml(node.duration || '')} · ${escapeHtml((node.skills || []).slice(0, 3).join(', ') || node.type)}</div>
+              </div>
+            </button>
+          `;
+        }).filter(Boolean).join('');
+
+        if (!stepCards) return '';
+        return `
+          <div class="ws-stage-group">
+            <div class="ws-stage-label">
+              <span>Stage ${pIdx + 1}: ${escapeHtml(phase.name)}</span>
+              ${phase.objectives?.[0] ? `<span class="ws-stage-obj">${escapeHtml(phase.objectives[0])}</span>` : ''}
+            </div>
+            <div class="ws-steps-row">${stepCards}</div>
+          </div>
+        `;
+      }).filter(Boolean).join('');
+
+      return stageBlocks || `<div class="ws-no-match">No courses match "${escapeHtml(this.stepSearchQuery)}". Try clearing your search or switching filters.</div>`;
+    };
+
     this.panel.innerHTML = `
       <div class="ws-course-shell">
-        <!-- Top Course Switcher & Progress Bar -->
+        <!-- Where You Are & Step-by-Step Course Selector -->
+        <div class="ds-card ws-journey-card">
+          <div class="ws-journey-top">
+            <div class="ws-where-wrap">
+              <div class="ws-where-eyebrow">
+                <span class="ws-here-dot"></span>
+                <span>WHERE YOU ARE · ${escapeHtml(state.roadmap?.title || 'Learning Path')}</span>
+              </div>
+              <div class="ws-breadcrumb">
+                <span>Stage ${currentStageIdx + 1}</span>
+                <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+                <strong>Step ${currentIdx + 1} of ${modules.length}: ${escapeHtml(activeMod.name)}</strong>
+                <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+                <span>Chapter ${activeChapterIdx + 1}/${chapters.length}</span>
+              </div>
+              <div class="ws-looking-for">
+                <span class="ws-looking-label">Focus Skills:</span>
+                ${activeSkills.length > 0
+                  ? activeSkills.map(s => `<span class="ds-badge ds-badge-accent">${escapeHtml(s)}</span>`).join('')
+                  : `<span style="font-size:0.78rem;color:var(--ds-text-secondary);">${escapeHtml(activeChapter?.summary || activeMod.description)}</span>`
+                }
+              </div>
+            </div>
+
+            <div class="ws-journey-right">
+              <div class="ws-overall-progress">
+                <div class="ws-progress-meta">
+                  <span>Overall Path Progress</span>
+                  <strong>${completedModulesCount}/${modules.length} Steps (${overallPct}%)</strong>
+                </div>
+                <div class="ws-progress-track">
+                  <div class="ws-progress-fill" style="width: ${overallPct}%;"></div>
+                </div>
+              </div>
+              <button type="button" class="ds-btn ds-btn-secondary ds-btn-sm" id="ws-toggle-path-btn">
+                <i data-lucide="${this.pathExpanded ? 'chevron-up' : 'map'}" style="width: 14px; height: 14px;"></i>
+                ${this.pathExpanded ? 'Hide Step Map' : 'Choose Step-by-Step Course'}
+              </button>
+            </div>
+          </div>
+
+          <div class="ws-step-map-panel ${this.pathExpanded ? '' : 'hidden'}" id="ws-step-map-panel">
+            <div class="ws-step-finder-bar">
+              <div class="ws-search-wrap">
+                <i data-lucide="search" style="width: 14px; height: 14px;"></i>
+                <input type="text" id="ws-step-search" class="ws-search-input" value="${escapeHtml(this.stepSearchQuery)}" placeholder="What are you looking for? Search courses, skills (e.g. React, SQL, API)...">
+              </div>
+              <div class="ws-filter-pills">
+                <button type="button" class="ws-filter-pill ${this.stepFilter === 'all' ? 'active' : ''}" data-filter="all">All Steps (${modules.length})</button>
+                <button type="button" class="ws-filter-pill ${this.stepFilter === 'available' ? 'active' : ''}" data-filter="available">Unlocked</button>
+                <button type="button" class="ws-filter-pill ${this.stepFilter === 'completed' ? 'active' : ''}" data-filter="completed">Completed (${completedModulesCount})</button>
+              </div>
+            </div>
+            <div class="ws-stages-wrap" id="ws-stages-wrap">
+              ${renderStagesMapHtml()}
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Course Bar & Chapter Stepper -->
         <div class="ds-card ws-syllabus-bar">
           <div class="ws-syllabus-top">
-            <div class="ws-course-select-wrap">
-              <label for="ws-course-select" class="ws-mini-label">Active Course</label>
-              <select id="ws-course-select" class="ds-input ws-course-select">
-                ${modules.map((m, idx) => `
-                  <option value="${escapeHtml(m.id)}" ${m.id === activeMod.id ? 'selected' : ''} ${m.status === 'locked' ? 'disabled' : ''}>
-                    ${idx + 1}. ${escapeHtml(m.name)} (${m.status === 'completed' ? 'Completed' : m.status === 'locked' ? 'Locked' : 'In Progress'})
-                  </option>
-                `).join('')}
-              </select>
-            </div>
             <div class="ws-progress-wrap">
               <div class="ws-progress-meta">
-                <span>${escapeHtml(curriculum.badge)}</span>
+                <span>${escapeHtml(curriculum.badge)} · Step ${currentIdx + 1} Chapters</span>
                 <strong>${completedChaptersSet.size}/${chapters.length} Chapters (${chapterPct}%)</strong>
               </div>
               <div class="ws-progress-track">
@@ -183,7 +301,7 @@ export class WorkspaceComponent {
                 <i data-lucide="bookmark" style="width: 14px; height: 14px;"></i> ${activeMod.bookmarked ? 'Bookmarked' : 'Bookmark'}
               </button>
               <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" id="ws-complete-btn" ${activeMod.status === 'locked' ? 'disabled' : ''}>
-                <i data-lucide="check-circle-2" style="width: 14px; height: 14px;"></i> ${activeMod.status === 'completed' ? 'Completed' : 'Complete Course'}
+                <i data-lucide="check-circle-2" style="width: 14px; height: 14px;"></i> ${activeMod.status === 'completed' ? 'Completed' : 'Complete Step & Unlock Next'}
               </button>
             </div>
           </div>
@@ -208,6 +326,16 @@ export class WorkspaceComponent {
           <!-- Left Column: Interactive Lesson + Live Sandbox -->
           <div class="ws-lesson-col">
             <div class="ds-card ws-lesson-card">
+              <!-- 4-Step Guided Learning Flow -->
+              <div class="ws-guided-flow">
+                <span class="ws-flow-step active">1. Read Concept</span>
+                <span class="ws-flow-sep">→</span>
+                <span class="ws-flow-step ${activeChapter?.playground ? 'active' : ''}">2. Try Live Lab</span>
+                <span class="ws-flow-sep">→</span>
+                <span class="ws-flow-step ${miniCheckState?.correct ? 'done' : ''}">3. Quick Check</span>
+                <span class="ws-flow-sep">→</span>
+                <span class="ws-flow-step ${completedChaptersSet.has(activeChapter?.id) ? 'done' : ''}">4. Complete Step</span>
+              </div>
               <div class="ws-lesson-head">
                 <div>
                   <span class="ds-badge ds-badge-accent">${escapeHtml(activeMod.phaseName)} • Chapter ${activeChapterIdx + 1} of ${chapters.length}</span>
@@ -392,7 +520,7 @@ export class WorkspaceComponent {
       </div>
     `;
 
-    this.bindEvents(state, activeMod, activeChapter, activeChapterIdx, chapters, prevMod, nextMod, sandboxKey, currentStarter);
+    this.bindEvents(state, activeMod, activeChapter, activeChapterIdx, chapters, prevMod, nextMod, sandboxKey, currentStarter, renderStagesMapHtml);
     if (window.lucide) window.lucide.createIcons();
   }
 
@@ -436,11 +564,49 @@ export class WorkspaceComponent {
     }
   }
 
-  bindEvents(state, activeMod, activeChapter, activeChapterIdx, chapters, prevMod, nextMod, sandboxKey, currentStarter) {
-    // Course switcher
-    document.getElementById('ws-course-select')?.addEventListener('change', (e) => {
-      store.state.activeModuleId = e.target.value;
-      store.notify();
+  bindEvents(state, activeMod, activeChapter, activeChapterIdx, chapters, prevMod, nextMod, sandboxKey, currentStarter, renderStagesMapHtml) {
+    // Toggle Step-by-Step Map
+    document.getElementById('ws-toggle-path-btn')?.addEventListener('click', () => {
+      this.pathExpanded = !this.pathExpanded;
+      this.render(store.state);
+    });
+
+    const bindStepCardClicks = () => {
+      this.panel.querySelectorAll('.ws-step-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const stepId = card.getAttribute('data-step-id');
+          const stepNum = Number(card.getAttribute('data-step-num') || 1);
+          const isLocked = card.getAttribute('data-step-locked') === '1';
+          if (isLocked) {
+            showToast(`Step ${stepNum} is locked. Complete Step ${Math.max(1, stepNum - 1)} first to unlock it.`, 'warning');
+            return;
+          }
+          if (stepId && stepId !== store.state.activeModuleId) {
+            store.state.activeModuleId = stepId;
+            store.notify();
+          }
+        });
+      });
+    };
+    bindStepCardClicks();
+
+    // Live Search inside Step-by-Step Course Map
+    document.getElementById('ws-step-search')?.addEventListener('input', (e) => {
+      this.stepSearchQuery = e.target.value;
+      const stagesWrap = document.getElementById('ws-stages-wrap');
+      if (stagesWrap && typeof renderStagesMapHtml === 'function') {
+        stagesWrap.innerHTML = renderStagesMapHtml();
+        bindStepCardClicks();
+        if (window.lucide) window.lucide.createIcons();
+      }
+    });
+
+    // Filter pills
+    this.panel.querySelectorAll('.ws-filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        this.stepFilter = pill.getAttribute('data-filter') || 'all';
+        this.render(store.state);
+      });
     });
 
     // Chapter tabs
