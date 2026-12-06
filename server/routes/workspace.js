@@ -3,6 +3,53 @@ import { requireAuth } from '../middleware/auth.js';
 import { generateId } from '../utils/crypto.js';
 import { readJsonBody, sendJson, sendError, isSafeHttpUrl } from '../utils/http.js';
 
+function ensureModuleInDb(db, userId, moduleId, meta = {}) {
+  let mod = db.prepare('SELECT * FROM learning_modules WHERE id = ?').get(moduleId);
+  if (!mod) {
+    let pathRow = db.prepare('SELECT id FROM learning_paths WHERE user_id = ? AND is_active = 1 LIMIT 1').get(userId);
+    if (!pathRow) {
+      const pathId = generateId();
+      db.prepare(`
+        INSERT INTO learning_paths (id, user_id, title, career_goal, description, estimated_hours, pace, is_active)
+        VALUES (?, ?, ?, ?, ?, 40, 'standard', 1)
+      `).run(pathId, userId, meta.pathTitle || 'Personalized Learning Path', meta.careerGoal || 'Software Engineering', 'Active learning roadmap');
+      pathRow = { id: pathId };
+    }
+
+    let stageRow = db.prepare('SELECT id FROM roadmap_stages WHERE path_id = ? ORDER BY order_index ASC LIMIT 1').get(pathRow.id);
+    if (!stageRow) {
+      const stageId = generateId();
+      db.prepare(`
+        INSERT INTO roadmap_stages (id, path_id, order_index, title, objectives_json, estimated_hours)
+        VALUES (?, ?, 0, ?, '[]', 20)
+      `).run(stageId, pathRow.id, meta.phaseName || 'Active Stage');
+      stageRow = { id: stageId };
+    }
+
+    db.prepare(`
+      INSERT OR IGNORE INTO learning_modules (id, stage_id, order_index, title, module_type, description, estimated_duration, difficulty, skills_json)
+      VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?)
+    `).run(
+      moduleId,
+      stageRow.id,
+      meta.title || 'Learning Module',
+      meta.type || 'course',
+      meta.description || 'Active roadmap module.',
+      meta.duration || '10 hrs',
+      meta.difficulty || 'Beginner',
+      JSON.stringify(Array.isArray(meta.skills) ? meta.skills : [])
+    );
+    mod = db.prepare('SELECT * FROM learning_modules WHERE id = ?').get(moduleId);
+  }
+
+  db.prepare(`
+    INSERT OR IGNORE INTO user_progress (id, user_id, module_id, status)
+    VALUES (?, ?, ?, 'unlocked')
+  `).run(generateId(), userId, moduleId);
+
+  return mod;
+}
+
 function getModuleQuiz(moduleTitle = '', skills = []) {
   const topic = skills[0] || moduleTitle || 'Core Concept';
   return [
@@ -45,10 +92,7 @@ export async function handleWorkspaceRoutes(req, res, pathname) {
     const notes = typeof body.notes === 'string' ? body.notes.slice(0, 10000) : '';
     const bookmarked = body.bookmarked ? 1 : 0;
 
-    const existing = db.prepare('SELECT id FROM user_progress WHERE user_id = ? AND module_id = ?').get(user.id, moduleId);
-    if (!existing) {
-      return sendError(res, 404, 'Module not found in your active roadmap.');
-    }
+    ensureModuleInDb(db, user.id, moduleId, body.meta || {});
 
     db.prepare(`
       UPDATE user_progress
@@ -66,8 +110,7 @@ export async function handleWorkspaceRoutes(req, res, pathname) {
     if (!user) return true;
 
     const moduleId = detailMatch[1];
-    const mod = db.prepare('SELECT * FROM learning_modules WHERE id = ?').get(moduleId);
-    if (!mod) return sendError(res, 404, 'Module not found.');
+    const mod = ensureModuleInDb(db, user.id, moduleId);
 
     const skills = JSON.parse(mod.skills_json || '[]');
     const quiz = getModuleQuiz(mod.title, skills).map(q => ({
@@ -100,10 +143,8 @@ export async function handleWorkspaceRoutes(req, res, pathname) {
     if (!user) return true;
 
     const moduleId = quizMatch[1];
-    const mod = db.prepare('SELECT * FROM learning_modules WHERE id = ?').get(moduleId);
-    if (!mod) return sendError(res, 404, 'Module not found.');
-
     const body = await readJsonBody(req);
+    const mod = ensureModuleInDb(db, user.id, moduleId, body.meta || {});
     const answers = Array.isArray(body.answers) ? body.answers : [];
     const bank = getModuleQuiz(mod.title, JSON.parse(mod.skills_json || '[]'));
 

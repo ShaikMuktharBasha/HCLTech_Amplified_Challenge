@@ -206,9 +206,15 @@ export class WorkspaceComponent {
       try {
         await apiRequest(`/api/workspace/module/${encodeURIComponent(activeMod.id)}/notes`, {
           method: 'PUT',
-          body: { notes, bookmarked: activeMod.bookmarked }
+          body: {
+            notes,
+            bookmarked: activeMod.bookmarked,
+            meta: { title: activeMod.name, type: activeMod.type, phaseName: activeMod.phaseName, skills: activeMod.skills }
+          }
         });
-        activeMod.notes = notes;
+        const rmMod = store.state.roadmap?.phases?.flatMap(p => p.nodes).find(n => n.id === activeMod.id);
+        if (rmMod) rmMod.notes = notes;
+        store.saveToStorage();
         showToast('Study notes saved.', 'success');
       } catch (err) {
         showToast(err.message, 'error');
@@ -221,10 +227,18 @@ export class WorkspaceComponent {
       try {
         await apiRequest(`/api/workspace/module/${encodeURIComponent(activeMod.id)}/notes`, {
           method: 'PUT',
-          body: { notes, bookmarked: nextBookmarked }
+          body: {
+            notes,
+            bookmarked: nextBookmarked,
+            meta: { title: activeMod.name, type: activeMod.type, phaseName: activeMod.phaseName, skills: activeMod.skills }
+          }
         });
-        const rm = await apiRequest('/api/roadmap');
-        if (rm.roadmap) store.setRoadmap(state.activeTrackId || 'custom', rm.roadmap);
+        const rmMod = store.state.roadmap?.phases?.flatMap(p => p.nodes).find(n => n.id === activeMod.id);
+        if (rmMod) {
+          rmMod.bookmarked = nextBookmarked;
+          rmMod.notes = notes;
+        }
+        store.notify();
         showToast(nextBookmarked ? 'Module bookmarked.' : 'Bookmark removed.', 'info');
       } catch (err) {
         showToast(err.message, 'error');
