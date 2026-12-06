@@ -4,23 +4,23 @@
    ========================================== */
 
 .lp-root {
-  --lp-bg: #eef2f6;
-  --lp-bg-warm: #e4eaf1;
-  --lp-surface: #f8fafc;
-  --lp-surface-subtle: #e2e8f0;
-  --lp-ink: #0f172a;
-  --lp-ink-secondary: #334155;
-  --lp-ink-muted: #64748b;
-  --lp-border: #cbd5e1;
-  --lp-border-strong: #94a3b8;
-  --lp-accent: #1e40af;
-  --lp-accent-hover: #1e3a8a;
-  --lp-accent-tint: #dbeafe;
-  --lp-accent-border: #93c5fd;
-  --lp-success: #047857;
-  --lp-success-tint: #d1fae5;
-  --lp-shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
-  --lp-shadow-md: 0 8px 24px -4px rgba(17, 24, 39, 0.06), 0 2px 6px -1px rgba(17, 24, 39, 0.03);
+  --lp-bg: #e8e3d9;
+  --lp-bg-warm: #ded8cc;
+  --lp-surface: #f1ede4;
+  --lp-surface-subtle: #d6cfc2;
+  --lp-ink: #1c1917;
+  --lp-ink-secondary: #44403c;
+  --lp-ink-muted: #78716c;
+  --lp-border: #c5bdb0;
+  --lp-border-strong: #a89f91;
+  --lp-accent: #0f766e;
+  --lp-accent-hover: #115e59;
+  --lp-accent-tint: #ccfbf1;
+  --lp-accent-border: #5eead4;
+  --lp-success: #15803d;
+  --lp-success-tint: #dcfce7;
+  --lp-shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --lp-shadow-md: 0 8px 24px -4px rgba(28, 25, 23, 0.08), 0 2px 6px -1px rgba(28, 25, 23, 0.04);
   --lp-radius-sm: 6px;
   --lp-radius-md: 8px;
   --lp-radius-lg: 10px;
@@ -70,7 +70,7 @@
 
 .lp-btn-primary {
   background-color: var(--lp-accent);
-  color: #ffffff;
+  color: #f1ede4;
 }
 
 .lp-btn-primary:hover {
@@ -108,7 +108,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(238, 242, 246, 0.92);
+  background-color: rgba(232, 227, 217, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--lp-border);
@@ -138,7 +138,7 @@
   height: 28px;
   border-radius: 6px;
   background-color: var(--lp-ink);
-  color: #ffffff;
+  color: #f1ede4;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -207,9 +207,9 @@
   border-bottom: 1px solid var(--lp-border);
   background-color: var(--lp-bg);
   background-image:
-    radial-gradient(ellipse 70% 55% at 72% 18%, rgba(30, 64, 175, 0.08), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 18% 80%, rgba(14, 165, 233, 0.06), transparent 70%),
-    radial-gradient(#cbd5e1 1px, transparent 1px);
+    radial-gradient(ellipse 70% 55% at 72% 18%, rgba(15, 118, 110, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 18% 80%, rgba(180, 83, 9, 0.06), transparent 70%),
+    radial-gradient(#c5bdb0 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
@@ -804,7 +804,7 @@
   align-self: flex-end;
   max-width: 85%;
   background-color: var(--lp-ink);
-  color: #ffffff;
+  color: #f1ede4;
 }
 
 .lp-demo-msg.bot {
@@ -945,12 +945,12 @@
 .lp-info-dialog {
   width: 100%;
   max-width: 520px;
-  background: #ffffff;
-  color: #111827;
-  border: 1px solid #e5e7eb;
+  background: #f1ede4;
+  color: #1c1917;
+  border: 1px solid #c5bdb0;
   border-radius: 10px;
   padding: 24px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 20px 40px rgba(28, 25, 23, 0.14);
 }
 
 /* Responsive Breakpoints */
