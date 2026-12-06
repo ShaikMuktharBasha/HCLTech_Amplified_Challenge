@@ -51,6 +51,162 @@ function ensureModuleInDb(db, userId, moduleId, meta = {}) {
 }
 
 function getModuleQuiz(moduleTitle = '', skills = []) {
+  const haystack = `${moduleTitle} ${(skills || []).join(' ')}`.toLowerCase();
+
+  if (haystack.includes('html') || haystack.includes('css') || haystack.includes('responsive')) {
+    return [
+      {
+        id: 'wq-1',
+        question: 'Which HTML5 landmark element represents the primary unique content of a document?',
+        options: ['<div class="wrapper">', '<main>', '<aside>', '<span>'],
+        correctIndex: 1,
+        explanation: '<main> identifies the primary content landmark for accessibility and SEO.'
+      },
+      {
+        id: 'wq-2',
+        question: 'Which CSS Grid property value creates responsive columns without fixed media queries?',
+        options: [
+          'repeat(auto-fit, minmax(180px, 1fr))',
+          'float: left; width: 33%',
+          'position: absolute',
+          'display: inline'
+        ],
+        correctIndex: 0,
+        explanation: 'repeat(auto-fit, minmax(..., 1fr)) adapts column counts to available viewport width.'
+      }
+    ];
+  }
+
+  if (haystack.includes('javascript') || haystack.includes('es6') || haystack.includes('dom')) {
+    return [
+      {
+        id: 'wq-1',
+        question: 'Which JavaScript array method returns a new array with only elements passing a predicate?',
+        options: ['.forEach()', '.filter()', '.push()', '.splice()'],
+        correctIndex: 1,
+        explanation: '.filter() returns a new array containing only items where the callback returns true.'
+      },
+      {
+        id: 'wq-2',
+        question: 'Why should user-provided text be rendered with textContent rather than innerHTML?',
+        options: [
+          'textContent prevents XSS by treating the string as plain text instead of executable HTML',
+          'innerHTML only works on <button> elements',
+          'textContent automatically translates languages',
+          'innerHTML cannot render numbers'
+        ],
+        correctIndex: 0,
+        explanation: 'textContent safely escapes HTML characters so injected scripts cannot execute.'
+      }
+    ];
+  }
+
+  if (haystack.includes('react') || haystack.includes('hooks') || haystack.includes('spa')) {
+    return [
+      {
+        id: 'wq-1',
+        question: 'Why should React state updates create new objects/arrays rather than mutating in place?',
+        options: [
+          'Arrays cannot be modified in JavaScript',
+          'React compares object references to detect changes and trigger re-renders',
+          'Mutation deletes CSS styles',
+          'Props are stored in cookies'
+        ],
+        correctIndex: 1,
+        explanation: 'React uses shallow reference equality to determine when a component needs to re-render.'
+      },
+      {
+        id: 'wq-2',
+        question: 'What is the purpose of returning a cleanup function from useEffect?',
+        options: [
+          'To cancel timers, subscriptions, or listeners before re-running or unmounting',
+          'To compile JSX at runtime',
+          'To permanently disable state updates',
+          'To reset browser cookies'
+        ],
+        correctIndex: 0,
+        explanation: 'Cleanup functions prevent memory leaks and stale callbacks when components unmount.'
+      }
+    ];
+  }
+
+  if (haystack.includes('sql') || haystack.includes('postgres') || haystack.includes('database')) {
+    return [
+      {
+        id: 'wq-1',
+        question: 'Which SQL clause filters aggregated groups after GROUP BY is evaluated?',
+        options: ['WHERE', 'HAVING', 'ORDER BY', 'DISTINCT'],
+        correctIndex: 1,
+        explanation: 'WHERE filters rows before grouping; HAVING filters grouped aggregates.'
+      },
+      {
+        id: 'wq-2',
+        question: 'Why do we add database indexes on foreign-key and frequently filtered columns?',
+        options: [
+          'To turn full table scans into fast B-Tree lookups',
+          'To remove all primary keys',
+          'To disable transactions',
+          'To store images inside JSON'
+        ],
+        correctIndex: 0,
+        explanation: 'Indexes dramatically speed up WHERE filters and JOIN lookups.'
+      }
+    ];
+  }
+
+  if (haystack.includes('node') || haystack.includes('api') || haystack.includes('backend') || haystack.includes('auth')) {
+    return [
+      {
+        id: 'wq-1',
+        question: 'Which HTTP status code indicates an authenticated user lacks permission for an action?',
+        options: ['401 Unauthorized', '403 Forbidden', '200 OK', '404 Not Found'],
+        correctIndex: 1,
+        explanation: '403 Forbidden means credentials are valid, but the role/user lacks permission.'
+      },
+      {
+        id: 'wq-2',
+        question: 'Why should session tokens be stored in HttpOnly cookies?',
+        options: [
+          'To block client-side JavaScript from reading the token during an XSS attack',
+          'To make the cookie visible in the URL bar',
+          'To bypass password hashing',
+          'To disable CORS headers'
+        ],
+        correctIndex: 0,
+        explanation: 'HttpOnly prevents document.cookie access from JavaScript.'
+      }
+    ];
+  }
+
+  if (haystack.includes('python') || haystack.includes('machine learning') || haystack.includes('ai') || haystack.includes('data')) {
+    return [
+      {
+        id: 'wq-1',
+        question: 'Why should train/test splitting happen BEFORE fitting a feature scaler?',
+        options: [
+          'To increase training dataset size',
+          'To prevent test-set statistics from leaking into model training',
+          'Because scalers only accept test data',
+          'To skip cross-validation'
+        ],
+        correctIndex: 1,
+        explanation: 'Computing scaling parameters on test data causes data leakage and optimistic scores.'
+      },
+      {
+        id: 'wq-2',
+        question: 'Which metrics are most informative when evaluating an imbalanced binary classifier?',
+        options: [
+          'Precision, Recall, and F1-Score',
+          'Training loss only',
+          'Raw dataset row count',
+          'Number of CSV columns'
+        ],
+        correctIndex: 0,
+        explanation: 'Precision, Recall, and F1 capture false positives and false negatives on imbalanced classes.'
+      }
+    ];
+  }
+
   const topic = skills[0] || moduleTitle || 'Core Concept';
   return [
     {
@@ -62,7 +218,8 @@ function getModuleQuiz(moduleTitle = '', skills = []) {
         'To skip all practical projects',
         'To avoid reading official documentation'
       ],
-      correctIndex: 1
+      correctIndex: 1,
+      explanation: `Strong mental models in ${topic} make advanced modules faster and easier to reason about.`
     },
     {
       id: 'wq-2',
@@ -73,7 +230,8 @@ function getModuleQuiz(moduleTitle = '', skills = []) {
         'Copying code without understanding inputs and outputs',
         'Ignoring error handling'
       ],
-      correctIndex: 0
+      correctIndex: 0,
+      explanation: 'Hands-on implementation and edge-case testing cement practical mastery.'
     }
   ];
 }
@@ -149,11 +307,18 @@ export async function handleWorkspaceRoutes(req, res, pathname) {
     const bank = getModuleQuiz(mod.title, JSON.parse(mod.skills_json || '[]'));
 
     let score = 0;
+    const results = [];
     for (const q of bank) {
       const a = answers.find(item => item.questionId === q.id);
-      if (a && Number(a.selectedOption) === q.correctIndex) {
+      const isCorrect = Boolean(a && Number(a.selectedOption) === q.correctIndex);
+      if (isCorrect) {
         score += 1;
       }
+      results.push({
+        questionId: q.id,
+        correct: isCorrect,
+        explanation: q.explanation || ''
+      });
     }
 
     const passed = score === bank.length ? 1 : 0;
@@ -169,7 +334,7 @@ export async function handleWorkspaceRoutes(req, res, pathname) {
       `).run(generateId(), user.id, moduleId);
     }
 
-    return sendJson(res, 200, { score, total: bank.length, passed: Boolean(passed) });
+    return sendJson(res, 200, { score, total: bank.length, passed: Boolean(passed), results });
   }
 
   // Submit project evidence
